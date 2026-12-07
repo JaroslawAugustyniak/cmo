@@ -1,0 +1,80 @@
+<?php
+/**
+ * Template part for displaying posts
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ *
+ * @package Inwenta
+ */
+
+?>
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+<div class="container">
+	<?php 
+			if ( function_exists('yoast_breadcrumb') ) {
+				yoast_breadcrumb( '</p><p id="breadcrumbs">','</p><p>' );
+			}
+			?>
+        
+	<div class="row post-header">
+		<div class="col-md-6">
+			<header class="entry-header">
+			
+
+				<?php the_title( '<h1 class="entry-title">', '</h1>' );?>
+                
+
+			</header><!-- .entry-header -->
+		</div>
+		<div class="col-md-6">
+			<div class="imageHolder">   
+				<?php cmo_post_thumbnail(); ?>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+        <div class="entry-content">
+			<?php
+			the_content(
+				sprintf(
+					wp_kses(
+						/* translators: %s: Name of current post. Only visible to screen readers */
+						__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'inwenta' ),
+						array(
+							'span' => array(
+								'class' => array(),
+							),
+						)
+					),
+					wp_kses_post( get_the_title() )
+				)
+			);
+
+		
+		?>
+
+    	
+
+
+		</div><!-- .entry-content -->
+
+
+
+
+		
+	</div>
+	<?php if ( comments_open() || get_comments_number() ) :
+				comments_template();
+			endif;
+            ?>
+    </div>
+</div>
+
+
+
+
+</article><!-- #post-<?php the_ID(); ?>

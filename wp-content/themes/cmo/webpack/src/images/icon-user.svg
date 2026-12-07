@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+  <g id="Avatar" transform="translate(-979.451 -333.451)">
+    <g id="Group_512" data-name="Group 512">
+      <circle id="Ellipse_15" data-name="Ellipse 15" cx="7.5" cy="7.5" r="7.5" transform="translate(979.451 333.451)" fill="#877b6d"/>
+      <g id="User" transform="translate(982.951 336.784)">
+        <path id="Union_1" data-name="Union 1" d="M0,8V7C0,5.9,1.8,5,4,5s4,.9,4,2V8ZM2,2A2,2,0,1,1,4,4,2,2,0,0,1,2,2Z" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.0.1\n"
+
+msgid "Display accessibility options"
+msgstr "Wyświetl opcje dostępności"
+
+msgid "Read more"
+msgstr "Czytaj więcej"
+
+msgid "All news"
+msgstr "Wszystkie aktualności"
+
+msgid "Check"
+msgstr "Sprawdź"
+
+msgid "News"
+msgstr "Aktualności"
+
+msgid "sees you: "
+msgstr "przyjmuje: "
+
+msgid "Might interest you"
+msgstr "Może Cię zainteresować"
+
+msgid "Visit free of charge"
+msgstr "Wizyta bezpłatna"
+
+msgid "Dental clinics"
+msgstr "Poradnie stomatologiczne"
+
+msgid "Paid visit"
+msgstr "Wizyta płatna"
+
+msgid "Rehabilitation is carried out as paid visits"
+msgstr "Rehabilitacja  realizowana jest jako wizyty płatne"
+
+msgid "Health care is provided on the National Health Fund and as paid visits"
+msgstr "Opieka zdrowotna realizowana jest na NFZ oraz jako wizyty płatne"
+
+msgid "Health care is provided on the National Health Fund"
+msgstr "Opieka zdrowotna realizowana jest na NFZ"
+
+msgid "Health care is provided as paid visits only"
+msgstr "Opieka zdrowotna realizowana jest tylko jako wizyty płatne"

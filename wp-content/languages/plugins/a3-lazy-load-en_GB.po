@@ -1,0 +1,758 @@
+# Translation of Plugins - a3 Lazy Load - Stable (latest release) in English (UK)
+# This file is distributed under the same license as the Plugins - a3 Lazy Load - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-08-12 09:02:23+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.3\n"
+"Language: en_GB\n"
+"Project-Id-Version: Plugins - a3 Lazy Load - Stable (latest release)\n"
+
+#: admin/admin-ui.php:231
+msgid "a3 Lazy Load Premium"
+msgstr "a3 Lazy Load Premium"
+
+#: admin/admin-interface.php:350 admin/admin-interface.php:2772
+#: admin/includes/fonts_face.php:595
+msgid "Default"
+msgstr "Default"
+
+#: admin/settings/template-settings/global-settings.php:252
+msgid "Switch to OFF to completely disable WordPress core Lazy Load."
+msgstr "Switch to OFF to completely disable WordPress core Lazy Load."
+
+#: admin/settings/template-settings/global-settings.php:250
+msgid "WordPress Core Lazy Load"
+msgstr "WordPress Core Lazy Load"
+
+#: admin/settings/template-settings/global-settings.php:240
+msgid "On and a3 Lazy Load will lazy load elements that are missed by WordPress Core Lazy Load."
+msgstr "On and a3 Lazy Load will lazy load elements that are missed by WordPress Core Lazy Load."
+
+#: admin/admin-interface.php:2046
+msgid "Your Google API Key is valid."
+msgstr "Your Google API Key is valid."
+
+#: admin/admin-interface.php:2019
+msgid "Enter your Google Maps API Key and save changes, or go to <a href='%s' target='_blank'>Google Maps API</a> to create a new key. The key must have the Geocoding API, Maps Embed API and Maps JavaScript API as a minimum."
+msgstr "Enter your Google Maps API Key and save changes, or go to <a href='%s' target='_blank'>Google Maps API</a> to create a new key. The key must have the Geocoding API, Maps Embed API and Maps JavaScript API as a minimum."
+
+#: admin/admin-interface.php:1977 admin/admin-interface.php:2045
+msgid "Validate"
+msgstr "Validate"
+
+#: admin/settings/template-settings/global-settings.php:272
+msgid "100% Compatible with WordPress 5.5 image lazy load and will enhance its coverage on this site."
+msgstr "100% Compatible with WordPress 5.5 image lazy load and will enhance its coverage on this site."
+
+#: admin/settings/template-settings/global-settings.php:358
+msgid "Prepend Classnames with a dot example <code>.images_holder</code>, Prepend IDs with hash tag example <code>#wrapper</code> and Comma separate if more than one."
+msgstr "Prepend Classnames with a dot example <code>.images_holder</code>, Prepend IDs with hash tag example <code>#wrapper</code> and Comma separate if more than one."
+
+#: admin/settings/template-settings/global-settings.php:356
+msgid "Container Classnames or IDs"
+msgstr "Container Classnames or IDs"
+
+#: admin/settings/template-settings/global-settings.php:353
+msgid "a3 Lazy Load has built in support for Horizontal Scrolling image galleries BUT you must enter the container classname or ID below for it to apply to that horizontal scroll container. Use your code inspector to get the correct classname or ID, it will have style is <code>overflow-x:scroll</code>"
+msgstr "a3 Lazy Load has built in support for Horizontal Scrolling image galleries BUT you must enter the container classname or ID below for it to apply to that horizontal scroll container. Use your code inspector to get the correct classname or ID, it will have style is <code>overflow-x:scroll</code>"
+
+#: admin/settings/template-settings/global-settings.php:350
+msgid "Horizontal Scroll"
+msgstr "Horizontal Scroll"
+
+#: admin/settings/template-settings/global-settings.php:423
+msgid "Videos and iFrames can be excluded from Lazy Load either by entering existing classnames below or if it has has no classname by adding the exclusion <code>skip-lazy</code> classname or <code>data-skip-lazy</code> attribute to the video / iframe. Examples, by class <code>&#x3C;video class=\"skip-lazy\"&#x3E;</code>, by attribute <code>&#x3C;video data-skip-lazy&#x3E;</code>"
+msgstr "Videos and iFrames can be excluded from Lazy Load either by entering existing classnames below or if it has has no classname by adding the exclusion <code>skip-lazy</code> classname or <code>data-skip-lazy</code> attribute to the video / iframe. Examples, by class <code>&#x3C;video class=\"skip-lazy\"&#x3E;</code>, by attribute <code>&#x3C;video data-skip-lazy&#x3E;</code>"
+
+#: admin/settings/template-settings/global-settings.php:340
+msgid "Images can be excluded from Lazy Load by entering existing image classnames below or if the image has no classname by adding the exclusion <code>skip-lazy</code> classname or <code>data-skip-lazy</code> attribute to the image. Examples, by class <code>&#x3C;img class=\"skip-lazy\"&#x3E;</code> , by attribute <code>&#x3C;img data-skip-lazy&#x3E;</code>"
+msgstr "Images can be excluded from Lazy Load by entering existing image classnames below or if the image has no classname by adding the exclusion <code>skip-lazy</code> classname or <code>data-skip-lazy</code> attribute to the image. Examples, by class <code>&#x3C;img class=\"skip-lazy\"&#x3E;</code> , by attribute <code>&#x3C;img data-skip-lazy&#x3E;</code>"
+
+#: admin/settings/template-settings/global-settings.php:420
+msgid "Exclude Videos / iframes"
+msgstr "Exclude Videos / iframes"
+
+#: admin/settings/template-settings/global-settings.php:337
+msgid "Exclude Images"
+msgstr "Exclude Images"
+
+#: admin/settings/template-settings/global-settings.php:586
+msgid "If using Jetpack Site Accelerator turn this option on so your Jetpack CDN images can be lazy loaded."
+msgstr "If using Jetpack Site Accelerator turn this option on so your Jetpack CDN images can be lazy loaded."
+
+#: admin/settings/template-settings/global-settings.php:585
+msgid "Jetpack Compatibility"
+msgstr "Jetpack Compatibility"
+
+#: admin/settings/template-settings/global-settings.php:578
+msgid "Jetpack Site Accelerator (Photon) Compatibility"
+msgstr "Jetpack Site Accelerator (Photon) Compatibility"
+
+#: admin/settings/template-settings/global-settings.php:569
+msgid "Threshold (px)"
+msgstr "Threshold (px)"
+
+#: admin/admin-interface.php:2038
+msgid "Google Map API Key"
+msgstr "Google Map API Key"
+
+#: admin/admin-interface.php:2010
+msgid "Switch ON to connect to Google Maps API"
+msgstr "Switch ON to connect to Google Maps API"
+
+#: admin/admin-interface.php:1998
+msgid "Google Maps API"
+msgstr "Google Maps API"
+
+#: classes/class-a3-lazy-load-excludes.php:27
+msgid "Archive Pages"
+msgstr "Archive Pages"
+
+#: classes/class-a3-lazy-load-excludes.php:26
+msgid "Author Pages"
+msgstr "Author Pages"
+
+#: classes/class-a3-lazy-load-excludes.php:25
+msgid "Search Page"
+msgstr "Search Page"
+
+#: classes/class-a3-lazy-load-excludes.php:24
+msgid "Post Tags"
+msgstr "Post Tags"
+
+#: classes/class-a3-lazy-load-excludes.php:23
+msgid "Post Categories"
+msgstr "Post Categories"
+
+#: classes/class-a3-lazy-load-excludes.php:22
+msgid "Pages"
+msgstr "Pages"
+
+#: classes/class-a3-lazy-load-excludes.php:21
+msgid "Posts"
+msgstr "Posts"
+
+#: classes/class-a3-lazy-load-excludes.php:20
+msgid "Front Page"
+msgstr "Front Page"
+
+#: admin/settings/template-settings/global-settings.php:461
+msgid "Do not apply lazy load for the following page types"
+msgstr "Do not apply lazy load for the following page types"
+
+#: admin/settings/template-settings/global-settings.php:459
+msgid "Page Type Exclusions"
+msgstr "Page Type Exclusions"
+
+#: admin/settings/template-settings/global-settings.php:456
+msgid "Enter each URI per row"
+msgstr "Enter each URI per row"
+
+#: admin/settings/template-settings/global-settings.php:448
+msgid "URIs"
+msgstr "URIs"
+
+#: admin/settings/template-settings/global-settings.php:445
+msgid "Add strings, 1 per line (not full filenames) that are to be excluded from Lazy Load. Example, if your URL looks like this /domain-name/2018/example-post/ and you just want to exclude that post enter /example-post/. If you want to exclude all posts in /2018/ just year enter /2018/ and Lazy Load won't be applied to /example-post/ and all other posts prefixed by /2018/ in the URL."
+msgstr "Add strings, 1 per line (not full filenames) that are to be excluded from Lazy Load. Example, if your URL looks like this /domain-name/2018/example-post/ and you just want to exclude that post enter /example-post/. If you want to exclude all posts in /2018/ just year enter /2018/ and Lazy Load won't be applied to /example-post/ and all other posts prefixed by /2018/ in the URL."
+
+#: admin/settings/template-settings/global-settings.php:443
+msgid "Exclude by URIs"
+msgstr "Exclude by URIs"
+
+#: admin/settings/template-settings/global-settings.php:436
+msgid "Exclude by URI's and Page Types"
+msgstr "Exclude by URI's and Page Types"
+
+#: admin/settings/template-settings/global-settings.php:428
+msgid "Find and enter video class name. If more than 1 then comma seperate.<br>Example: video-class1, video-class2. Supports WildCards video*, .*video"
+msgstr "Find and enter video class name. If more than 1 then comma seperate.<br>Example: video-class1, video-class2. Supports WildCards video*, .*video"
+
+#: admin/settings/template-settings/global-settings.php:345
+msgid "Find and enter image class name. If more than 1 then comma seperate.<br>Example: image-class1, image-class2. Supports Wild Cards image*, .*thumbnail"
+msgstr "Find and enter image class name. If more than 1 then comma seperate.<br>Example: image-class1, image-class2. Supports Wild Cards image*, .*thumbnail"
+
+#: classes/class-a3-lazy-load-excludes.php:19
+msgid "Home Page"
+msgstr "Home Page"
+
+#: admin/admin-interface.php:2073
+msgid "Go to <a href=\"%s\">a3 Dashboard Main page</a> and hit on <strong>CHECK NOW</strong> button to manual check for Update."
+msgstr "Go to <a href=\"%s\">a3 Dashboard Main page</a> and hit on <strong>CHECK NOW</strong> button to manual check for Update."
+
+#: admin/admin-interface.php:2068
+msgid "You need to activate the <a title=\"\" href=\"%s\" target=\"_parent\">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version."
+msgstr "You need to activate the <a title=\"\" href=\"%s\" target=\"_parent\">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version."
+
+#: admin/admin-interface.php:2066
+msgid "You need to install and activate the <a title=\"\" href=\"%s\" target=\"_parent\">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version."
+msgstr "You need to install and activate the <a title=\"\" href=\"%s\" target=\"_parent\">a3rev Dashboard plugin</a> for manage version and get auto upgrade to latest version."
+
+#: admin/admin-interface.php:2061
+msgid "Sorry, this feature just for Network Admin."
+msgstr "Sorry, this feature just for Network Admin."
+
+#: admin/admin-interface.php:2070
+msgid "You need to go to <a title=\"\" href=\"%s\">a3 Dashboard Main page</a> for login before check for Update. Use your account creds on <a href=\"https://a3rev.com\" target=\"_parent\">a3rev.com</a> to login."
+msgstr "You need to go to <a title=\"\" href=\"%s\">a3 Dashboard Main page</a> for login before check for Update. Use your account creds on <a href=\"https://a3rev.com\" target=\"_parent\">a3rev.com</a> to login."
+
+#. Author URI of the plugin
+#: a3-lazy-load.php
+msgid "https://a3rev.com/"
+msgstr "https://a3rev.com/"
+
+#. Author of the plugin
+#: a3-lazy-load.php
+msgid "a3rev Software"
+msgstr "a3rev Software"
+
+#: classes/class-a3-lazy-load-filter.php:69
+msgid "Settings"
+msgstr "Settings"
+
+#: classes/class-a3-lazy-load-filter.php:64
+msgid "Support"
+msgstr "Support"
+
+#: classes/class-a3-lazy-load-filter.php:50
+msgid "a3rev Twitter"
+msgstr "a3rev Twitter"
+
+#: classes/class-a3-lazy-load-filter.php:49
+msgid "a3rev Facebook"
+msgstr "a3rev Facebook"
+
+#: classes/class-a3-lazy-load-filter.php:48
+msgid "Connect with us via"
+msgstr "Connect with us via"
+
+#: classes/class-a3-lazy-load-filter.php:41
+msgid "Submit Review for Plugin on WordPress"
+msgstr "Submit Review for Plugin on WordPress"
+
+#: classes/class-a3-lazy-load-filter.php:40
+msgid "Is this plugin is just what you needed? If so"
+msgstr "Is this plugin is just what you needed? If so"
+
+#: classes/class-a3-lazy-load-filter.php:33
+msgid "Free WooCommerce Plugins"
+msgstr "Free WooCommerce Plugins"
+
+#: classes/class-a3-lazy-load-filter.php:26
+msgid "Free WordPress Plugins"
+msgstr "Free WordPress Plugins"
+
+#: classes/class-a3-lazy-load-filter.php:20
+msgid "Go to Support Forum"
+msgstr "Go to Support Forum"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:220
+msgid "Comming Soon"
+msgstr "Comming Soon"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:212
+msgid "Free"
+msgstr "Free"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:206
+msgid "Get this extension"
+msgstr "Get this extension"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:203
+msgid "Activate"
+msgstr "Activate"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:201
+msgid "Installed"
+msgstr "Installed"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:26
+#: classes/addons/class-a3-lazy-load-addons-page.php:61
+msgid "Add-ons"
+msgstr "Add-ons"
+
+#: classes/addons/class-a3-lazy-load-addons-page.php:26
+#: classes/addons/class-a3-lazy-load-addons-page.php:41
+msgid "a3 Lazy Load Add-ons/Extensions"
+msgstr "a3 Lazy Load Add-ons/Extensions"
+
+#: admin/settings/template-settings/global-settings.php:571
+msgid "Expands visible page area (viewport) in vertical direction by the amount of pixels set. Elements start to load as soon as they reach the threshold instead of when they reach the actual viewport."
+msgstr "Expands visible page area (viewport) in vertical direction by the amount of pixels set. Elements start to load as soon as they reach the threshold instead of when they reach the actual viewport."
+
+#: admin/settings/template-settings/global-settings.php:562
+msgid "Image Load Threshold"
+msgstr "Image Load Threshold"
+
+#: admin/settings/template-settings/global-settings.php:555
+msgid "Loading Background Colour"
+msgstr "Loading Background Colour"
+
+#: admin/settings/template-settings/global-settings.php:552
+msgid "SPINNER"
+msgstr "SPINNER"
+
+#: admin/settings/template-settings/global-settings.php:551
+msgid "FADE IN"
+msgstr "FADE IN"
+
+#: admin/settings/template-settings/global-settings.php:545
+msgid "Loading Effect"
+msgstr "Loading Effect"
+
+#: admin/settings/template-settings/global-settings.php:538
+msgid "Effect & Style"
+msgstr "Effect & Style"
+
+#: admin/settings/template-settings/global-settings.php:527
+msgid "Disables a3 Lazy Load when the MobilePress mobile theme is used"
+msgstr "Disables a3 Lazy Load when the MobilePress mobile theme is used"
+
+#: admin/settings/template-settings/global-settings.php:526
+msgid "Disable On MobilePress"
+msgstr "Disable On MobilePress"
+
+#: admin/settings/template-settings/global-settings.php:516
+msgid "Disables a3 Lazy Load when the WPTouch mobile theme is used"
+msgstr "Disables a3 Lazy Load when the WPTouch mobile theme is used"
+
+#: admin/settings/template-settings/global-settings.php:515
+msgid "Disable On WPTouch"
+msgstr "Disable On WPTouch"
+
+#: admin/settings/template-settings/global-settings.php:508
+msgid "WordPress Mobile Template Plugins"
+msgstr "WordPress Mobile Template Plugins"
+
+#: admin/settings/template-settings/global-settings.php:504
+msgid "FOOTER"
+msgstr "FOOTER"
+
+#: admin/settings/template-settings/global-settings.php:503
+msgid "HEADER"
+msgstr "HEADER"
+
+#: admin/settings/template-settings/global-settings.php:497
+msgid "Your theme must have the wp_footer() function if you select FOOTER load."
+msgstr "Your theme must have the wp_footer() function if you select FOOTER load."
+
+#: admin/settings/template-settings/global-settings.php:496
+msgid "Theme Loader Function"
+msgstr "Theme Loader Function"
+
+#: admin/settings/template-settings/global-settings.php:489
+msgid "Script Load Optimization"
+msgstr "Script Load Optimization"
+
+#: admin/settings/template-settings/global-settings.php:411
+msgid "Turn ON to activate Noscript tag as a fallback to show WordPress Embeds, HTML 5 Video and iframe loaded content for users who have JavaScript disabled in their browser."
+msgstr "Turn ON to activate Noscript tag as a fallback to show WordPress Embeds, HTML 5 Video and iframe loaded content for users who have JavaScript disabled in their browser."
+
+#: admin/settings/template-settings/global-settings.php:426
+msgid "Skip Videos Classes"
+msgstr "Skip Videos Classes"
+
+#: admin/settings/template-settings/global-settings.php:399
+msgid "In Widgets"
+msgstr "In Widgets"
+
+#: admin/settings/template-settings/global-settings.php:389
+msgid "In Content"
+msgstr "In Content"
+
+#: admin/settings/template-settings/global-settings.php:373
+msgid "Turn ON to activate Lazy Load for <a href=\"%s\" target=\"_blank\">WordPress Embeds</a>, <a href=\"%s\" target=\"_blank\">HTML5 Video</a> and content loaded by iframe from all sources. Note: WordPress Shortcode is not supported."
+msgstr "Turn ON to activate Lazy Load for <a href=\"%s\" target=\"_blank\">WordPress Embeds</a>, <a href=\"%s\" target=\"_blank\">HTML5 Video</a> and content loaded by iframe from all sources. Note: WordPress Shortcode is not supported."
+
+#: admin/settings/template-settings/global-settings.php:372
+msgid "Video and iframes"
+msgstr "Video and iframes"
+
+#: admin/settings/template-settings/global-settings.php:365
+msgid "Lazy Load Videos and iframes"
+msgstr "Lazy Load Videos and iframes"
+
+#: admin/settings/template-settings/global-settings.php:328
+msgid "Turn ON to activate Noscript tag as a fallback to show images for users who have JavaScript disabled in their browser."
+msgstr "Turn ON to activate Noscript tag as a fallback to show images for users who have JavaScript disabled in their browser."
+
+#: admin/settings/template-settings/global-settings.php:326
+#: admin/settings/template-settings/global-settings.php:409
+msgid "Noscript Support"
+msgstr "Noscript Support"
+
+#: admin/settings/template-settings/global-settings.php:343
+msgid "Skip Images Classes"
+msgstr "Skip Images Classes"
+
+#: admin/settings/template-settings/global-settings.php:316
+msgid "Gravatars"
+msgstr "Gravatars"
+
+#: admin/settings/template-settings/global-settings.php:306
+msgid "Post Thumbnails"
+msgstr "Post Thumbnails"
+
+#: admin/settings/template-settings/global-settings.php:296
+msgid "Images in Widgets"
+msgstr "Images in Widgets"
+
+#: admin/settings/template-settings/global-settings.php:286
+msgid "Images in Content"
+msgstr "Images in Content"
+
+#: admin/settings/template-settings/global-settings.php:269
+msgid "Enable Lazy Load for Images"
+msgstr "Enable Lazy Load for Images"
+
+#: admin/settings/template-settings/global-settings.php:262
+msgid "Lazy Load Images"
+msgstr "Lazy Load Images"
+
+#: admin/settings/template-settings/global-settings.php:232
+msgid "Lazy Load Activation"
+msgstr "Lazy Load Activation"
+
+#: admin/settings/template-settings/global-settings.php:219
+msgid "On deletion (not deactivate) the plugin will completely remove all tables and data it created, leaving no trace it was ever here."
+msgstr "On deletion (not deactivate) the plugin will completely remove all tables and data it created, leaving no trace it was ever here."
+
+#: admin/settings/template-settings/global-settings.php:218
+msgid "Clean up on Deletion"
+msgstr "Clean up on Deletion"
+
+#: admin/settings/template-settings/global-settings.php:214
+msgid "House Keeping"
+msgstr "House Keeping"
+
+#: admin/settings/template-settings/global-settings.php:207
+msgid "By default each admin panel will open with all Setting Boxes in the CLOSED position."
+msgstr "By default each admin panel will open with all Setting Boxes in the CLOSED position."
+
+#: admin/settings/template-settings/global-settings.php:199
+msgid "Plugin Framework Global Settings"
+msgstr "Plugin Framework Global Settings"
+
+#: admin/settings/template-settings/global-settings.php:155
+#: admin/tabs/template-settings/global-settings-tab.php:82
+msgid "Global Settings"
+msgstr "Global Settings"
+
+#: admin/includes/uploader/class-uploader.php:133
+msgid "View File"
+msgstr "View File"
+
+#: admin/includes/uploader/class-uploader.php:113
+msgid "Upload"
+msgstr "Upload"
+
+#: admin/admin-ui.php:446
+msgid "There is a new version <span class=\"a3rev-ui-new-plugin-version\">%s</span> available, <a href=\"%s\" target=\"_blank\" rel=\"noopener\">update now</a> or download direct from <a href=\"%s\" target=\"_blank\" rel=\"noopener\">My Account</a> on a3rev.com"
+msgstr "There is a new version <span class=\"a3rev-ui-new-plugin-version\">%s</span> available, <a href=\"%s\" target=\"_blank\" rel=\"noopener\">update now</a> or download direct from <a href=\"%s\" target=\"_blank\" rel=\"noopener\">My Account</a> on a3rev.com"
+
+#: admin/admin-ui.php:438
+msgid "Connection Failure! Please try again. If this issue persists please create a support request on the plugin <a href=\"%s\" target=\"_blank\" rel=\"noopener\">a3rev support forum</a>."
+msgstr "Connection Failure! Please try again. If this issue persists please create a support request on the plugin <a href=\"%s\" target=\"_blank\" rel=\"noopener\">a3rev support forum</a>."
+
+#: admin/admin-ui.php:436 admin/admin-ui.php:455
+msgid "You should check now to see if have any new version is available"
+msgstr "You should check now to see if have any new version is available"
+
+#: admin/admin-ui.php:386
+msgid "Pro Version"
+msgstr "Pro Version"
+
+#: admin/admin-ui.php:383
+msgid "Advanced Settings - Upgrade to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s License</a> to activate these settings."
+msgstr "Advanced Settings - Upgrade to the <a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s License</a> to activate these settings."
+
+#: admin/admin-ui.php:235
+msgid "Get Premium Features and Support"
+msgstr "Get Premium Features and Support"
+
+#: admin/admin-ui.php:234
+msgid "Limited Time Offer. Purchase the Premium Version Lifetime License. That is a Lifetime of maintenance updates, feature upgrades and developer support for a once only fee. Offer ending soon."
+msgstr "Limited Time Offer. Purchase the Premium Version Lifetime License. That is a Lifetime of maintenance updates, feature upgrades and developer support for a once only fee. Offer ending soon."
+
+#: admin/admin-ui.php:233
+msgid "Developer Support and Premium Features"
+msgstr "Developer Support and Premium Features"
+
+#: admin/admin-ui.php:232
+msgid "Quick Video showing the main (not all) enhanced features that are built into the a3 Lazy Load Premium version"
+msgstr "Quick Video showing the main (not all) enhanced features that are built into the a3 Lazy Load Premium version"
+
+#: admin/admin-ui.php:227 admin/admin-ui.php:230
+msgid "Premium Version Enhanced Features"
+msgstr "Premium Version Enhanced Features"
+
+#. Plugin Name of the plugin
+#: a3-lazy-load.php admin/admin-pages/admin-settings-page.php:66
+#: admin/admin-pages/admin-settings-page.php:67
+#: admin/settings/template-settings/global-settings.php:238
+msgid "a3 Lazy Load"
+msgstr "a3 Lazy Load"
+
+#: admin/admin-interface.php:3705
+msgid "Reset Settings"
+msgstr "Reset Settings"
+
+#: admin/admin-interface.php:3704
+msgid "Save changes"
+msgstr "Save changes"
+
+#: admin/admin-interface.php:3383
+msgid "OUTER"
+msgstr "OUTER"
+
+#: admin/admin-interface.php:3382
+msgid "INNER"
+msgstr "INNER"
+
+#: admin/admin-interface.php:3364
+msgid "Spread Size"
+msgstr "Spread Size"
+
+#: admin/admin-interface.php:3346
+msgid "Blur Distance"
+msgstr "Blur Distance"
+
+#: admin/admin-interface.php:3328
+msgid "Vertical Shadow"
+msgstr "Vertical Shadow"
+
+#: admin/admin-interface.php:3310
+msgid "Horizontal Shadow"
+msgstr "Horizontal Shadow"
+
+#: admin/admin-interface.php:3029 admin/admin-interface.php:3246
+msgid "Bottom Left Corner"
+msgstr "Bottom Left Corner"
+
+#: admin/admin-interface.php:3009 admin/admin-interface.php:3226
+msgid "Bottom Right Corner"
+msgstr "Bottom Right Corner"
+
+#: admin/admin-interface.php:2989 admin/admin-interface.php:3206
+msgid "Top Right Corner"
+msgstr "Top Right Corner"
+
+#: admin/admin-interface.php:2969 admin/admin-interface.php:3186
+msgid "Top Left Corner"
+msgstr "Top Left Corner"
+
+#: admin/admin-interface.php:2959 admin/admin-interface.php:3173
+msgid "Square"
+msgstr "Square"
+
+#: admin/admin-interface.php:2958 admin/admin-interface.php:3172
+msgid "Rounded"
+msgstr "Rounded"
+
+#: admin/admin-interface.php:2950 admin/admin-interface.php:3115
+msgid "0px = No Border"
+msgstr "0px = No Border"
+
+#: admin/admin-interface.php:2800
+msgid "-- Google Fonts --"
+msgstr "-- Google Fonts --"
+
+#: admin/admin-interface.php:2789
+msgid "-- Default Fonts --"
+msgstr "-- Default Fonts --"
+
+#: admin/admin-interface.php:2697
+msgid "Hard Crop"
+msgstr "Hard Crop"
+
+#: admin/admin-interface.php:2695
+msgid "Height"
+msgstr "Height"
+
+#: admin/admin-interface.php:2693
+msgid "Width"
+msgstr "Width"
+
+#: admin/admin-interface.php:2280
+msgid "ON and each admin panel setting box OPEN | CLOSED position are saved each time changes are SAVED."
+msgstr "ON and each admin panel setting box OPEN | CLOSED position are saved each time changes are SAVED."
+
+#: admin/admin-interface.php:2267
+msgid "Open Box Display"
+msgstr "Open Box Display"
+
+#: admin/admin-interface.php:1979 admin/admin-interface.php:2047
+msgid "Please enter a valid Google API Key."
+msgstr "Please enter a valid Google API Key."
+
+#: admin/admin-interface.php:1978
+msgid "Your Google API Key is valid and automatic font updates are enabled."
+msgstr "Your Google API Key is valid and automatic font updates are enabled."
+
+#: admin/admin-interface.php:1970
+msgid "Google Fonts API Key"
+msgstr "Google Fonts API Key"
+
+#: admin/admin-interface.php:1951
+msgid "Enter your existing Google Fonts API Key below. Don't have a key? Visit <a href='%s' target='_blank'>Google Developer API</a> to create a key"
+msgstr "Enter your existing Google Fonts API Key below. Don't have a key? Visit <a href='%s' target='_blank'>Google Developer API</a> to create a key"
+
+#: admin/admin-interface.php:1942
+msgid "ON to connect to Google Fonts API and have auto font updates direct from Google."
+msgstr "ON to connect to Google Fonts API and have auto font updates direct from Google."
+
+#: admin/admin-interface.php:1930
+msgid "Google Fonts API"
+msgstr "Google Fonts API"
+
+#: admin/admin-interface.php:1925 admin/admin-interface.php:1993
+#: admin/admin-interface.php:2262 admin/admin-interface.php:2360
+#: admin/admin-interface.php:2540 admin/admin-interface.php:2630
+#: admin/admin-interface.php:2659 admin/admin-interface.php:3295
+#: admin/settings/template-settings/global-settings.php:228
+#: admin/settings/template-settings/global-settings.php:247
+#: admin/settings/template-settings/global-settings.php:258
+#: admin/settings/template-settings/global-settings.php:278
+#: admin/settings/template-settings/global-settings.php:293
+#: admin/settings/template-settings/global-settings.php:303
+#: admin/settings/template-settings/global-settings.php:313
+#: admin/settings/template-settings/global-settings.php:323
+#: admin/settings/template-settings/global-settings.php:334
+#: admin/settings/template-settings/global-settings.php:381
+#: admin/settings/template-settings/global-settings.php:396
+#: admin/settings/template-settings/global-settings.php:406
+#: admin/settings/template-settings/global-settings.php:417
+#: admin/settings/template-settings/global-settings.php:480
+#: admin/settings/template-settings/global-settings.php:523
+#: admin/settings/template-settings/global-settings.php:534
+#: admin/settings/template-settings/global-settings.php:593
+msgid "OFF"
+msgstr "OFF"
+
+#: admin/admin-interface.php:1924 admin/admin-interface.php:1992
+#: admin/admin-interface.php:2261 admin/admin-interface.php:2359
+#: admin/admin-interface.php:2539 admin/admin-interface.php:2629
+#: admin/admin-interface.php:2658 admin/admin-interface.php:3294
+#: admin/settings/template-settings/global-settings.php:227
+#: admin/settings/template-settings/global-settings.php:246
+#: admin/settings/template-settings/global-settings.php:257
+#: admin/settings/template-settings/global-settings.php:277
+#: admin/settings/template-settings/global-settings.php:292
+#: admin/settings/template-settings/global-settings.php:302
+#: admin/settings/template-settings/global-settings.php:312
+#: admin/settings/template-settings/global-settings.php:322
+#: admin/settings/template-settings/global-settings.php:333
+#: admin/settings/template-settings/global-settings.php:380
+#: admin/settings/template-settings/global-settings.php:395
+#: admin/settings/template-settings/global-settings.php:405
+#: admin/settings/template-settings/global-settings.php:416
+#: admin/settings/template-settings/global-settings.php:479
+#: admin/settings/template-settings/global-settings.php:522
+#: admin/settings/template-settings/global-settings.php:533
+#: admin/settings/template-settings/global-settings.php:592
+msgid "ON"
+msgstr "ON"
+
+#: admin/admin-interface.php:373
+msgid "Outset"
+msgstr "Outset"
+
+#: admin/admin-interface.php:372
+msgid "Inset"
+msgstr "Inset"
+
+#: admin/admin-interface.php:371
+msgid "Ridge"
+msgstr "Ridge"
+
+#: admin/admin-interface.php:370
+msgid "Groove"
+msgstr "Groove"
+
+#: admin/admin-interface.php:369
+msgid "Dotted"
+msgstr "Dotted"
+
+#: admin/admin-interface.php:368
+msgid "Dashed"
+msgstr "Dashed"
+
+#: admin/admin-interface.php:367
+msgid "Double"
+msgstr "Double"
+
+#: admin/admin-interface.php:366
+msgid "Solid"
+msgstr "Solid"
+
+#: admin/admin-interface.php:356
+msgid "Bold/Italic"
+msgstr "Bold/Italic"
+
+#: admin/admin-interface.php:355
+msgid "Bold"
+msgstr "Bold"
+
+#: admin/admin-interface.php:354
+msgid "Italic"
+msgstr "Italic"
+
+#: admin/admin-interface.php:353
+msgid "Normal"
+msgstr "Normal"
+
+#: admin/admin-interface.php:352
+msgid "Thin/Italic"
+msgstr "Thin/Italic"
+
+#: admin/admin-interface.php:351
+msgid "Thin"
+msgstr "Thin"
+
+#: admin/admin-interface.php:329
+#: admin/settings/template-settings/global-settings.php:89
+msgid "Settings successfully reseted."
+msgstr "Settings successfully reseted."
+
+#: admin/admin-interface.php:321
+#: admin/settings/template-settings/global-settings.php:88
+msgid "Error: Settings can not save."
+msgstr "Error: Settings can not save."
+
+#: admin/admin-interface.php:313
+#: admin/settings/template-settings/global-settings.php:87
+msgid "Settings successfully saved."
+msgstr "Settings successfully saved."
+
+#: admin/admin-interface.php:206
+msgid "Great! You have the latest version installed."
+msgstr "Great! You have the latest version installed."
+
+#: admin/settings/template-settings/global-settings.php:206
+msgid "Customize Admin Setting Box Display"
+msgstr "Customise Admin Setting Box Display"
+
+#: admin/admin-interface.php:3401
+msgid "Preview your customized box shadow settings"
+msgstr "Preview your customised box shadow settings"
+
+#: admin/admin-interface.php:3114
+msgid "Preview your customized border styles settings"
+msgstr "Preview your customised border styles settings"
+
+#: admin/admin-interface.php:2949 admin/admin-interface.php:3181
+msgid "Preview your customized border settings"
+msgstr "Preview your customised border settings"
+
+#: admin/admin-interface.php:2841
+msgid "Preview your customized typography settings"
+msgstr "Preview your customised typography settings"
+
+#. Description of the plugin
+#: a3-lazy-load.php
+msgid "Speed up your site and enhance frontend user's visual experience in PC's, Tablets and mobile with a3 Lazy Load."
+msgstr "Speed up your site and enhance front end user's visual experience in PC's, Tablets and mobile with a3 Lazy Load."

@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700');
+@import 'bootstrap/dist/css/bootstrap-grid.min.css';
+
+$color_white: #FFFFFF;
+$color_text: #333333;
+$color_main: #877B6C;
+$color_tlo: #F8F8F8;
+$color_szary: #EFF0F0;
+$color_shadow: #E6E6E6;
+$color_zielony: #449D44;
+$color_lzielony: #8DB526;
+$color_black: #1A1C2D;
+
+$border-radius: 0.3125rem;
+.border-radius{
+    border-radius: $border-radius;
+}
+
+$font_size_10: 0.625rem;
+$font_size_12: 0.75rem;
+$font_size_14: 0.875rem;
+$font_size_16: 1rem;
+$font_size_20: 1.25rem;
+$font_size_22: 1.375rem;
+$font_size_30: 1.875rem;
+$font_size_34: 2.125rem;
+
+@mixin filter_white{
+    filter: invert(99%) sepia(1%) saturate(0%) hue-rotate(292deg) brightness(111%) contrast(100%);
+}
+
+
+@mixin header1{
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: $font_size_34;
+    line-height: 2.5rem;
+    margin-top:0; 
+    margin-bottom:16px; 
+    text-transform: none;
+}
+
+@mixin header2{
+    @include header1();
+    font-size: $font_size_16;
+    font-weight: 700;
+    line-height: $font_size_16;
+    text-transform: uppercase;
+}
+
+@mixin header3{
+  @include header1();
+  font-size: $font_size_22;
+  line-height: 1.875rem;
+}
+
+@mixin header4{
+  @include header1();
+  font-size: $font_size_20;
+  line-height: 1.875rem;
+}
+
+@mixin header5{
+    @include header1();
+    font-size: $font_size_14;
+    font-weight: 700;
+    line-height: 1.1875rem;
+  }
+
+@mixin p{
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5625rem;
+    font-style: normal;
+    margin-top: 0;
+    margin-bottom:0.75rem;
+}
+@mixin p_bold{
+    @include p();
+    font-weight: 700;
+}
+
+@mixin button{
+    @include p_bold();    
+    line-height: 1 !important;
+    padding: 0.625rem 1.5rem;
+    border-radius: 1.25rem;
+    border:2px solid $color_zielony;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: $color_zielony;
+    transition: .2s linear all;
+    &:hover{
+        background: $color_zielony;
+        color: $color_white;
+    }
+}
+
+.marginTop5{
+    margin-top:5rem !important;
+}
+
+.bg-grey{
+    background: $color_szary !important;
+    border-top:1px solid $color_szary !important;
+}
+
+.bg-lgrey{
+    background: $color_tlo !important;
+    border-top:1px solid $color_tlo !important;
+}
+
+html{
+    // font-size: 4vw;
+      
+      @media(min-width:768px) and (max-width:1279px){
+          font-size: 1.25vw;
+      }
+      @media(min-width:1280px){
+          font-size: 16px;
+      }
+  
+      &.djacc-highlight-links .djacc-link {
+        outline: 1px solid #8DB526!important;
+        background: #efefef;
+        outline-offset: 2px!important;
+    }
+  
+      body{
+        @include p();
+        background-color: #F8F8F8;
+        margin-bottom: 0;
+        color: $color_text;
+
+
+        
+
+
+        h1{}
+        h1{}
+        h1{}
+        h1{}
+        .h5{ @include header5();}
+
+
+        .container{
+            max-width: 1280px;
+            padding-left:.5rem;
+            padding-right:.5rem;
+            .row{
+                margin-left:-0.5rem;
+                margin-right:-0.5rem;
+                [class*="col-"]{
+                    padding-left:.5rem;
+                    padding-right:.5rem;
+                }
+            }
+        }
+        
+        a{
+            color: $color_zielony;
+            text-decoration: none;
+            transition: .2s all linear;
+          
+            &:hover{
+                color: $color_lzielony;
+            }
+            
+            &:visited{
+                color: $color_zielony;
+                
+            }
+        }
+
+        p{
+            @include p();
+        }
+    
+      .button{
+        @include button();
+      }
+
+      .small_button{
+        background: $color_main;
+        border: 1px solid $color_main;
+        border-radius: 0.875rem;
+        color: $color_white;
+        font-size: $font_size_10;
+        line-height: 1.6;
+        margin-bottom:0.3125rem;
+        font-weight: 700;
+        padding: 0.1875rem 0.625rem;
+        
+      }
+      a.small_button{
+        &:visited{
+            color: $color_white;
+        }
+        &:hover{
+            background: none;
+            color: $color_main;
+        }
+      }
+      
+      .read_more{
+          @include p_bold();
+          color: $color_zielony;
+          text-transform: uppercase;
+          background: none;
+          border:none;
+          padding: 0;
+          transition: .2s all linear;
+
+
+            &.small{
+                font-size: 0.625rem;
+            }
+
+          &:after{
+              content: '>';
+              display: inline-block;
+              transform: translateX(0.3125rem);
+              transition: .2s all linear;
+          }
+
+          &:hover{
+            color: $color_lzielony;
+            &:after{
+                transform: translateX(0.625rem);
+            }
+          }
+        }
+    }
+
+}

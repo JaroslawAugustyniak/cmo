@@ -1,0 +1,32 @@
+# Domeny uznawane za zweryfikowane źródła medyczne (jedna na linię, subdomeny też pasują).
+# Instytucje publiczne w Polsce
+gov.pl
+pzh.gov.pl
+nfz.gov.pl
+nio.gov.pl
+aotm.gov.pl
+# Medycyna Praktyczna (recenzowany portal medyczny)
+mp.pl
+# Towarzystwa naukowe
+ptkardio.pl
+ptgin.pl
+ptendo.org.pl
+ptneuro.pl
+pto.com.pl
+pturo.org.pl
+ptderm.pl
+reumatologia.ptr.net.pl
+pto.med.pl
+# Instytucje międzynarodowe i bazy naukowe
+who.int
+europa.eu
+nih.gov
+medlineplus.gov
+cdc.gov
+nhs.uk
+nice.org.uk
+cochrane.org
+cochranelibrary.com
+escardio.org
+# Organizatorzy ogólnoświatowych akcji (potwierdzenie terminów)
+worldglaucomaweek.org

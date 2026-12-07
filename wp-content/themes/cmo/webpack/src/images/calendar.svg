@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="22.04" height="22.039" viewBox="0 0 22.04 22.039">
+  <g id="Group_508" data-name="Group 508" transform="translate(0.5 0.5)">
+    <path id="Path_287" data-name="Path 287" d="M10.52,0A10.52,10.52,0,1,1,0,10.52,10.52,10.52,0,0,1,10.52,0Z" fill="#f8f8f8" stroke="#333" stroke-width="1"/>
+    <g id="Group_507" data-name="Group 507" transform="translate(3.844 3.77)">
+      <path id="Path_259" data-name="Path 259" d="M5740.13,1056.632h-.615v-.353a.969.969,0,0,0-1.937,0v.353h-4.26v-.353a.968.968,0,0,0-1.937,0v.353h-.5a2.231,2.231,0,0,0-2.053,2.208v7.242a2.26,2.26,0,0,0,2.258,2.257h8.838a2.259,2.259,0,0,0,2.257-2.257v-7.242A2.229,2.229,0,0,0,5740.13,1056.632Zm-.2,10.9h-8.838a1.453,1.453,0,0,1-1.452-1.452v-6.616h11.742v6.616A1.453,1.453,0,0,1,5739.925,1067.534Z" transform="translate(-5728.829 -1055.31)" fill="#333"/>
+      <rect id="Rectangle_1120" data-name="Rectangle 1120" width="1.788" height="1.098" transform="translate(2.313 5.988)" fill="#333"/>
+      <rect id="Rectangle_1121" data-name="Rectangle 1121" width="1.788" height="1.098" transform="translate(5.782 5.988)" fill="#333"/>
+      <rect id="Rectangle_1122" data-name="Rectangle 1122" width="1.745" height="1.098" transform="translate(9.252 5.988)" fill="#333"/>
+      <rect id="Rectangle_1123" data-name="Rectangle 1123" width="1.788" height="1.098" transform="translate(2.313 9.245)" fill="#333"/>
+      <rect id="Rectangle_1124" data-name="Rectangle 1124" width="1.788" height="1.098" transform="translate(5.782 9.245)" fill="#333"/>
+      <rect id="Rectangle_1125" data-name="Rectangle 1125" width="1.788" height="1.098" transform="translate(9.23 9.245)" fill="#333"/>
+    </g>
+  </g>
+</svg>

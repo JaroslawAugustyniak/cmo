@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="23.055" height="24.83" viewBox="0 0 23.055 24.83">
+  <g id="Group_725" data-name="Group 725" transform="translate(-4816.585 -1499.505)">
+    <g id="Group_724" data-name="Group 724" transform="translate(4817.085 1500.005)">
+      <g id="Group_723" data-name="Group 723">
+        <path id="Path_562" data-name="Path 562" d="M4833.052,1595.227c-4.461,2.907-4.354,5.235-4.354,5.8" transform="translate(-4826.5 -1577.198)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_563" data-name="Path 563" d="M4828.7,1500c0,.566-.108,2.894,4.354,5.8" transform="translate(-4826.5 -1500.005)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_564" data-name="Path 564" d="M4837.5,1500c0,.566.108,2.894-4.353,5.8-4.56,2.971-4.447,5.673-4.447,6.114s-.113,3.143,4.447,6.114c4.461,2.907,4.353,5.235,4.353,5.8" transform="translate(-4826.5 -1500.005)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_565" data-name="Path 565" d="M4820.926,1527.085c-2.5,2.051-3.853,4.408-3.841,6.761v.047c-.012,2.358,1.338,4.716,3.841,6.767" transform="translate(-4817.085 -1521.958)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_205" data-name="Line 205" x2="4.4" transform="translate(2.199)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_206" data-name="Line 206" x2="2.93" transform="translate(3.669 1.398)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_207" data-name="Line 207" x2="1.891" transform="translate(4.708 2.795)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <g id="Group_722" data-name="Group 722" transform="translate(6.554 21.035)">
+          <line id="Line_208" data-name="Line 208" x1="4.4" transform="translate(0 2.795)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <line id="Line_209" data-name="Line 209" x1="2.93" transform="translate(0 1.398)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <line id="Line_210" data-name="Line 210" x1="1.891" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <line id="Line_211" data-name="Line 211" x2="3.214" transform="translate(4.992 11.915)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_212" data-name="Line 212" x2="2.022" transform="translate(5.588 10.563)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <line id="Line_213" data-name="Line 213" x2="2.022" transform="translate(5.588 13.267)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_566" data-name="Path 566" d="M4870.286,1597.721v-.031c.009-2.317-1.287-4.513-3.856-6.542" transform="translate(-4857.087 -1573.891)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        <path id="Path_567" data-name="Path 567" d="M4870.286,1500v.031c.009,2.317-1.287,4.512-3.856,6.542" transform="translate(-4857.087 -1500.005)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+      </g>
+    </g>
+    <path id="Path_568" data-name="Path 568" d="M4871.693,1529.638h4.676v3.718h3.718v5.056h-3.718v3.718h-5.056v-3.718H4867.6v-5.056h4.1Z" transform="translate(-40.946 -24.023)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+// @keyframes oko_animation_loop {
+//     0% {
+//       transform: translateX(-10%);
+//     }
+//     50% {
+//       transform: translateX(15%);
+//     }
+//     100% {
+//       transform: translateX(-10%);
+//     }
+// }
+// @keyframes search_animation_loop {
+//   0% {
+//     opacity: 0;
+//   }
+//   50% {
+//     opacity:1;
+//   }
+//   100% {
+//     opacity: 0;
+//   }
+// }
+// @keyframes user_animation_loop {
+//   0% {
+//     transform: translateX(0%);
+//   }
+//   50% {
+//     transform: translateX(20%);
+//   }
+//   100% {
+//     transform: translateX(0%);
+//   }
+// }
+
+
+// @keyframes icons_animation_in {
+//   0% {
+//     opacity: 0;
+//   }
+//   1% {
+//     opacity: 1;
+//   }
+//   51% {
+//     opacity: 1;
+//   }
+//   52% {
+//     opacity: 0;
+//   }
+//   100% {
+//     opacity: 0;
+//   }
+// }
+
+// @keyframes icons_animation_out {
+//   0% {
+//     opacity: 1;
+//   }
+//   1% {
+//     opacity: 0;
+//   }
+//   51% {
+//     opacity: 0;
+//   }
+//   52% {
+//     opacity: 1;
+//   }
+// }
+
+// @keyframes fade {
+//   0% {
+//     opacity: 1;
+//   }
+//   100% {
+//     opacity: 0;
+//   }
+// }
+
+// .svg-oko{
+  
+//     .two{
+//         animation: 5s oko_animation_loop infinite;
+//     }
+// }
+// .svg-search{
+  
+//   .two, .one{
+//       animation: 2s search_animation_loop infinite;
+//   }
+// }
+// .svg-user{
+  
+//   .two{
+//       animation: 5s user_animation_loop infinite;
+//   }
+// }
+
+
+// .svg-scroll{
+//   rect,path{
+//     stroke: $color_orangelight;
+//     transform: translateY(0);
+//     transition: .5s all linear;
+//   }
+//   rect.one{opacity:1}
+//   rect.two{opacity:0}
+// }
+// body.scrolled{
+//   .svg-scroll{
+//     path.one{transform: translateY(5%);}
+//     rect.one{
+//       opacity: 0;
+//     }
+//     rect.two{
+//       opacity: 1;
+//     }
+//   } 
+// }
