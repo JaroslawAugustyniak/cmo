@@ -1,0 +1,126 @@
+{
+  "_opis": "Rolka z maskotką Pan Ząbek: stałe tło, plansze wjeżdżają jedna po drugiej i odjeżdżają do góry. Czasy liczą się same z tempa czytania i nagrania lektora; pojawia_sie_s (sekunda od początku planszy) i dlugosc_s są opcjonalne. odstep_przed i rozmiar są mnożone przez 1,3; \\n = nowy wiersz. Nastroje maskotki: radosny, macha, zdziwiony, zmartwiony, kciuk, mysli.",
+  "projekt": {
+    "tytul": "Mity i fakty o wizycie u dentysty",
+    "plik_wynikowy": "mity_i_fakty_stomatologia.mp4"
+  },
+  "ustawienia": {
+    "lektor_start_s": 0.7,
+    "lektor_koniec_s": 0.6,
+    "przejazd_s": 0.6,
+    "tempo_czytania_s_na_slowo": 0.3,
+    "wzor_tla": { "przezroczystosc": 0.07, "odstep_px": 200 },
+    "maskotka": { "nazwa": "Pan Ząbek", "x": 790, "y": 1490, "skala": 1.25 }
+  },
+  "audio": {
+    "lektor": {
+      "voice_id": "2AI3SLYKkKZsvZEiHd3D",
+      "plan": { "model": "eleven_multilingual_v2" }
+    }
+  },
+  "plansze": [
+    {
+      "nr": 1,
+      "rola": "wstep",
+      "nastroj": "macha",
+      "lektor": "Cześć, jestem Pan Ząbek! Dziś rozprawiam się z mitami o dentyście. Gotowi?",
+      "linie": [
+        { "typ": "etykieta", "tekst": "STOMATOLOGIA W CENTRUM OGRODOWA" },
+        { "typ": "naglowek", "tekst": "MITY\nI FAKTY", "rozmiar": 130, "odstep_przed": 40, "odstep_miedzy_wierszami": 10 },
+        { "typ": "naglowek", "tekst": "O DENTYŚCIE", "akcent": true, "odstep_przed": 30 },
+        { "typ": "linia", "tekst": "3 MITY, KTÓRE WARTO ZNAĆ", "odstep_przed": 50 }
+      ],
+      "ikony": [
+        { "nazwa": "zab", "przy_linii_nr": 2, "pozycja": "stala_przy_naglowku" }
+      ]
+    },
+    {
+      "nr": 2,
+      "rola": "mit_1",
+      "nastroj": "zdziwiony",
+      "lektor": "Mit pierwszy. Jak nie boli, to zęby są zdrowe.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "MIT #1", "wariant": "mit" },
+        { "typ": "naglowek", "tekst": "JAK NIE BOLI,\nTO ZĘBY\nSĄ ZDROWE", "odstep_przed": 60, "odstep_miedzy_wierszami": 10 },
+        { "typ": "linia", "tekst": "TAK?", "odstep_przed": 40 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 3,
+      "rola": "fakt_1",
+      "nastroj": "kciuk",
+      "lektor": "A jak jest naprawdę? Próchnica i choroby dziąseł długo rozwijają się bez bólu. Ból pojawia się dopiero wtedy, gdy zmiany są już zaawansowane. Dlatego warto chodzić na kontrole.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "FAKT", "wariant": "fakt" },
+        { "typ": "naglowek", "tekst": "ZMIANY DŁUGO\nNIE BOLĄ", "odstep_przed": 50, "odstep_miedzy_wierszami": 10 },
+        { "typ": "akapit", "tekst": "PRÓCHNICA I CHOROBY DZIĄSEŁ DŁUGO ROZWIJAJĄ SIĘ BEZ BÓLU. BÓL POJAWIA SIĘ DOPIERO WTEDY, GDY ZMIANY SĄ JUŻ ZAAWANSOWANE.", "odstep_przed": 50 },
+        { "typ": "checkbox", "tekst": "REGULARNA KONTROLA", "odstep_przed": 50 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 4,
+      "rola": "mit_2",
+      "nastroj": "zmartwiony",
+      "lektor": "Mit drugi. Wizyta u dentysty to stres i ból.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "MIT #2", "wariant": "mit" },
+        { "typ": "naglowek", "tekst": "WIZYTA U DENTYSTY\nTO STRES I BÓL", "odstep_przed": 60, "odstep_miedzy_wierszami": 10 },
+        { "typ": "linia", "tekst": "NA PEWNO?", "odstep_przed": 40 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 5,
+      "rola": "fakt_2",
+      "nastroj": "radosny",
+      "lektor": "Fakt. Mamy znieczulenie komputerowe i sedację wziewną. Pomagają przejść wizytę spokojniej, także osobom, które się boją.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "FAKT", "wariant": "fakt" },
+        { "typ": "naglowek", "tekst": "WIZYTA\nBEZ PANIKI", "odstep_przed": 50, "odstep_miedzy_wierszami": 10 },
+        { "typ": "checkbox", "tekst": "ZNIECZULENIE KOMPUTEROWE", "odstep_przed": 60 },
+        { "typ": "checkbox", "tekst": "SEDACJA WZIEWNA" },
+        { "typ": "linia", "tekst": "DLA OSÓB, KTÓRE SIĘ BOJĄ", "odstep_przed": 40 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 6,
+      "rola": "mit_3",
+      "nastroj": "mysli",
+      "lektor": "Mit trzeci. Higienizacja to fanaberia.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "MIT #3", "wariant": "mit" },
+        { "typ": "naglowek", "tekst": "HIGIENIZACJA\nTO FANABERIA", "odstep_przed": 60, "odstep_miedzy_wierszami": 10 },
+        { "typ": "linia", "tekst": "HMM...", "odstep_przed": 40 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 7,
+      "rola": "fakt_3",
+      "nastroj": "kciuk",
+      "lektor": "Fakt. Higienizacja to ważny element profilaktyki. Wykonują ją dyplomowane higienistki stomatologiczne.",
+      "linie": [
+        { "typ": "pieczec", "tekst": "FAKT", "wariant": "fakt" },
+        { "typ": "naglowek", "tekst": "TO PROFILAKTYKA", "odstep_przed": 50 },
+        { "typ": "akapit", "tekst": "ZABIEGI HIGIENIZACYJNE WYKONUJĄ DYPLOMOWANE HIGIENISTKI STOMATOLOGICZNE.", "odstep_przed": 50 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 8,
+      "rola": "cta",
+      "nastroj": "macha",
+      "lektor": "Kiedy ostatnio byłeś na kontroli? Stomatologia w Centrum Ogrodowa zaprasza. Mamy krótkie terminy.",
+      "linie": [
+        { "typ": "logo", "pelna_szerokosc": true },
+        { "typ": "naglowek", "tekst": "KIEDY OSTATNIO\nBYŁEŚ NA KONTROLI?", "odstep_przed": 40, "odstep_miedzy_wierszami": 10, "wysrodkuj": true },
+        { "typ": "etykieta", "tekst": "KRÓTKIE TERMINY", "odstep_przed": 40, "wysrodkuj": true },
+        { "typ": "linia", "tekst": "UMÓW WIZYTĘ: (TELEFON DO UZUPEŁNIENIA)", "odstep_przed": 30, "wysrodkuj": true }
+      ],
+      "ikony": []
+    }
+  ]
+}

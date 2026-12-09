@@ -350,7 +350,7 @@ function makeAudio() {
 function arg(name) { const i = process.argv.indexOf('--' + name); return i < 0 ? null : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); }
 
 (async () => {
-  LOGO = await require('@napi-rs/canvas').loadImage(path.join(__dirname, 'assets', 'logo.png.webp'));
+  LOGO = await require('@napi-rs/canvas').loadImage(path.join(__dirname, 'assets', 'logo.svg'));
   if (!arg('bez-lektora')) loadVoices();
   for (const s of scenes) for (const L of s.lines) if (L.k === 'img') L.img = await require('@napi-rs/canvas').loadImage(path.resolve(DIR, L.file));
   layout();

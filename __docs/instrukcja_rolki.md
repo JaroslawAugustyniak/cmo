@@ -1,11 +1,12 @@
 # Rolki wideo: instrukcja obsługi
 
-Dwa renderery tworzą pionowe rolki (1080×1920, 30 kl./s) z pliku `scenariusz_rolka.json`:
+Trzy renderery tworzą pionowe rolki (1080×1920, 30 kl./s) z pliku `scenariusz_rolka.json`:
 
 | Rolka | Kod | Dane rolki |
 |---|---|---|
 | Z artykułu | `__tools/rolka_blog/` | `__docs/artykuly/<artykul>/rolka/` |
 | Przedstawiająca lekarza | `__tools/rolka_lekarza/` | `__docs/lekarze/<imie-nazwisko>/rolka/` |
+| Z maskotką (Pan Ząbek) | `__tools/rolka_maskotka/` | `__docs/stomatologia/<temat>/rolka/` |
 
 Zawartość folderu `rolka/`:
 
@@ -27,6 +28,7 @@ Biblioteki (po przeniesieniu projektu na inny komputer; wymagany Node.js):
 ```bash
 (cd __tools/rolka_blog && npm ci)
 (cd __tools/rolka_lekarza && npm ci)
+(cd __tools/rolka_maskotka && npm ci)
 ```
 
 Klucz ElevenLabs (po drugiej linii wklej klucz i naciśnij Enter, nie wyświetli się):
@@ -88,6 +90,20 @@ node __tools/rolka_lekarza/lektor.js $L
 - `--bez-lektora` pomija nagrania.
 - Jeśli chcesz zachować poprzedni film, skopiuj go przed pełnym renderem.
 
+### Rolka z maskotką
+
+```bash
+M=mity-i-fakty                                                   # folder w __docs/stomatologia
+node __tools/rolka_maskotka/render.js $M --still 10
+node __tools/rolka_maskotka/render.js $M --scene 2 --draft
+node __tools/rolka_maskotka/render.js $M --draft                 # cały film w połowie rozdzielczości
+node __tools/rolka_maskotka/render.js $M
+
+node __tools/rolka_maskotka/lektor.js $M --sprawdz
+node __tools/rolka_maskotka/lektor.js $M --plansza 1
+node __tools/rolka_maskotka/lektor.js $M
+```
+
 ---
 
 ## 3. Nowa rolka
@@ -114,6 +130,15 @@ cp -n __docs/lekarze/dominika-wojsz/rolka/scenariusz_rolka.json __docs/lekarze/i
 ```
 
 Zdjęcie zapisz w `__docs/lekarze/imie-nazwisko/`. W scenariuszu zmień teksty na ekranie, teksty lektora, ścieżkę zdjęcia (`plik`), `projekt.tytul` i `projekt.plik_wynikowy`.
+
+### Z maskotką
+
+```bash
+mkdir -p __docs/stomatologia/nowy-temat/rolka
+cp -n __docs/stomatologia/mity-i-fakty/rolka/scenariusz_rolka.json __docs/stomatologia/nowy-temat/rolka/
+```
+
+W scenariuszu zmień `projekt`, plansze (teksty, `lektor`, `nastroj`) i `ustawienia`, jeśli trzeba.
 
 ---
 
@@ -184,6 +209,34 @@ Zdjęcie (rolka lekarza):
 - **Nazwy:** `thermo`, `throat`, `drop`, `mug`, `bed`, `bottle`, `pills`, `warn`, `phone`, `heart`, `baby`, `form`, `home`, `clock48`.
 - **`pozycja`:** `stala_przy_naglowku` (prawy górny róg) albo `na_wysokosci_linii`.
 - **`x`, `y`, `skala`:** opcjonalne; `x` i `y` to środek ikony.
+
+### Rolka z maskotką: różnice
+
+Stałe tło ze wzorem, a plansze po zakończeniu odjeżdżają do góry i na ich miejscu pojawiają się kolejne elementy. Pan Ząbek stoi w rogu przez cały film, porusza ustami razem z głosem lektora i zmienia nastrój z planszy na planszę. Teksty pojawiają się w tempie czytania, dopasowanym do długości nagrania.
+
+Sekcja `ustawienia` (wszystko opcjonalne, wartości domyślne w nawiasie):
+
+| Pole | Znaczenie |
+|---|---|
+| `lektor_start_s` | pauza od początku planszy do początku głosu (0,7) |
+| `lektor_koniec_s` | pauza po głosie do odjazdu planszy (0,6) |
+| `przejazd_s` | czas odjazdu planszy do góry (0,6) |
+| `tempo_czytania_s_na_slowo` | tempo pojawiania się tekstu bez nagrania (0,3) |
+| `wzor_tla` | `przezroczystosc` (0,07) i `odstep_px` (200) wzoru |
+| `maskotka` | `x`, `y` (środek postaci), `skala` |
+
+Pola planszy dodatkowe względem rolki lekarza:
+
+| Pole | Znaczenie |
+|---|---|
+| `nastroj` | `radosny`, `macha`, `zdziwiony`, `zmartwiony`, `kciuk`, `mysli` |
+| `voice_plik` | własny plik z głosem (ścieżka względem `rolka/`), ma pierwszeństwo przed `voice/` |
+| `lektor_start_s`, `lektor_koniec_s` | pauzy tylko dla tej planszy |
+| `start_y_px` | gdzie zaczyna się treść; bez tego pola treść jest sama centrowana w pionie nad maskotką |
+
+Nowy typ linii: `pieczec` (`tekst`, `wariant`: `mit` albo `fakt`), czyli „przybijany” stempel. Typu `zdjecie` nie ma. Ikony: `zab`, `iskra`, `warn`, `phone`, `clock`. Treść planszy nie powinna sięgać maskotki; renderer wypisuje ostrzeżenie, jeśli tak jest.
+
+Czasy: `pojawia_sie_s` ustawia ręcznie sekundę elementu (wtedy tempo nie jest dopasowywane do głosu); `dlugosc_s` wymusza minimalną długość planszy, a nagranie może ją wydłużyć.
 
 ---
 

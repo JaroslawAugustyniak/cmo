@@ -337,7 +337,7 @@ function makeAudio() {
 function arg(name) { const i = process.argv.indexOf('--' + name); return i < 0 ? null : (process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true); }
 
 (async () => {
-  LOGO = await require('@napi-rs/canvas').loadImage(path.join(__dirname, 'assets', 'logo.png.webp'));
+  LOGO = await require('@napi-rs/canvas').loadImage(path.join(__dirname, 'assets', 'logo.svg'));
   if (!arg('bez-lektora')) loadVoices();
   layout();
   console.log('dolna krawędź plansz (px):', scenes.map(s => Math.round(s.endY)).join(' / '));
