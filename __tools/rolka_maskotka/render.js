@@ -6,9 +6,11 @@
 //   --still 15.5           -> jedna klatka PNG
 //   --draft                -> połowa rozdzielczości, szybki preset (podgląd)
 //   --bez-lektora          -> pomija nagrania lektora
+// Plansza z filmem: "typ": "video", "url": "plik.mp4" (względem folderu rolka/ albo http), "volume": 0..1.
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const ffmpeg = require('ffmpeg-static');
 const { voiceFile, katalog } = require('./lektor');
@@ -30,6 +32,9 @@ const WZOR = Object.assign({ przezroczystosc: 0.07, odstep_px: 200 }, SET.wzor_t
 const TR = SET.przejazd_s, TEMPO = SET.tempo_czytania_s_na_slowo;
 let DUR = 0, LOGO = null;
 const MAS_TOP = MAS.x - 150 < W / 2 ? 1700 : MAS.y - 175 * MAS.skala; // od tej wysokości zaczyna się maskotka
+// plansza z filmem: wycinek tła w prawym dolnym rogu (szerokość x wysokość) i pozycja maskotki na nim
+const MASV = Object.assign({ x: 952, y: 1715, skala: 0.525, tlo_szerokosc_px: 270, tlo_wysokosc_px: 350 }, SET.maskotka_video || {});
+const CORNER_TOP = H - MASV.tlo_wysokosc_px;
 
 // ---------- helpers ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -108,7 +113,8 @@ function fitSize(s, size, maxW, fam) { meas.font = `${size}px ${fam}`; const w =
 
 const TYP = { checkbox: 'c', naglowek: 'd', linia: 'n', akapit: 'p', etykieta: 'tag', dymek: 'b', logo: 'logo', pieczec: 's' };
 const scenes = SCEN.plansze.map(p => {
-  const lines = p.linie.map((l, i) => {
+  if (p.typ === 'video' && !p.url) throw new Error(`Plansza ${p.nr}: plansza typu "video" wymaga pola "url"`);
+  const lines = (p.linie || []).map((l, i) => {
     const k = TYP[l.typ]; if (!k) throw new Error(`Plansza ${p.nr}: nieznany typ linii „${l.typ}”`);
     const L = { k, s: l.tekst || '', c: l.akcent ? 'g' : undefined, strike: l.przekreslenie, variant: l.wariant };
     if (k === 'd') L.size = p.nr === 1 ? 130 : 100;
@@ -120,12 +126,14 @@ const scenes = SCEN.plansze.map(p => {
   });
   const icons = (p.ikony || []).map(ic => {
     const top = ic.pozycja === 'stala_przy_naglowku', at = ic.przy_linii_nr - 1;
+    if (!lines[at]) throw new Error(`Plansza ${p.nr}: ikona „${ic.nazwa}” wskazuje linię ${ic.przy_linii_nr}, której nie ma`);
     const o = top ? { fn: ic.nazwa, x: 900, top, cy: 300, s: 0.7, at } : { fn: ic.nazwa, x: 925, s: 0.38, at };
     return { ...o, x: ic.x ?? o.x, y: ic.y, s: ic.skala ?? o.s };
   });
   for (const ic of icons) { if (ic.top) { let y = 190; for (const L of lines) { if (y > 330 || lines[0].k === 'logo') break; L.maxW = 620; y += L.k === 'tag' ? 100 : 150; } } else lines[ic.at].maxW = 730; }
   for (const L of lines) if (L.userW) L.maxW = L.userW;
-  return { nr: p.nr, mood: p.nastroj || 'radosny', fixed: p.dlugosc_s, startY: p.start_y_px, lektorStart: p.lektor_start_s, lektorEnd: p.lektor_koniec_s, lines, icons };
+  const video = p.typ === 'video' ? { url: p.url, volume: Math.max(0, p.volume ?? 1) } : null;
+  return { nr: p.nr, video, mood: p.nastroj || 'radosny', fixed: p.dlugosc_s, startY: p.start_y_px, lektorStart: p.lektor_start_s, lektorEnd: p.lektor_koniec_s, lines, icons };
 });
 
 function splitHeads(sc) {
@@ -162,7 +170,7 @@ function buildScene(sc) {
     y += L.h;
   });
   // wyśrodkowanie w pionie nad maskotką (wyłączone, gdy podano start_y_px)
-  const top = sc.startY ?? 190, area = MAS_TOP - 190, off = sc.startY != null ? 0 : clamp((area - (y - top)) * 0.35, 0, 300);
+  const top = sc.startY ?? 190, area = MAS_TOP - 190, off = sc.startY != null || sc.video ? 0 : clamp((area - (y - top)) * 0.35, 0, 300);
   if (off) { for (const L of sc.lines) L.y += off; y += off; sc.off = off; }
   sc.endY = y;
   // 2) czasy: tempo czytania dopasowane do nagrania (jeśli jest i nie ma ręcznych pojawia_sie_s)
@@ -175,9 +183,9 @@ function buildScene(sc) {
   sc.lines.forEach(L => { if (L.at != null) t = L.at; L.ts = t; L.dur = L.pdur * scale; t += L.inc * scale;
     sc.ticks.push(L.ts); if (L.k === 's') sc.thumps.push(L.ts + 0.2); });
   sc.icons.forEach(ic => { const L = sc.lines[ic.at]; ic.ts = L.ts + 0.12; ic.s *= K; ic.cy = ic.y ?? (ic.top ? ic.cy + (sc.off || 0) : L.y + L.h / 2); sc.pops.push(ic.ts); });
-  sc.dur = sc.fixed ?? t + 1.0;
+  sc.dur = sc.fixed ?? (sc.video ? Math.max(sc.video.len, sc.lines.length ? t + 1.0 : 0) : t + 1.0);
   if (hasV) sc.dur = Math.max(sc.dur, sc.vAt + vlen + tail);
-  const last = Math.max(...sc.lines.map(L => L.ts));
+  const last = Math.max(0, ...sc.lines.map(L => L.ts));
   if (sc.dur < last + 0.8) console.log(`UWAGA: plansza ${sc.nr} trwa ${sc.dur} s, a ostatni element pojawia się w ${last.toFixed(1)} s`);
 }
 function layout() {
@@ -230,8 +238,8 @@ function drawLine(ctx, L, th, lt) {
 }
 
 function drawScene(ctx, sc, lt) { // lt = czas od początku planszy; po sc.dur plansza odjeżdża do góry
-  const out = eIn((lt - sc.dur) / TR), shift = sc.last ? 0 : -out * (sc.endY + 140);
-  ctx.save(); ctx.translate(0, shift);
+  ctx.save(); ctx.translate(0, sc.video ? videoShift(sc, lt) : -exitK(sc, lt) * (sc.endY + 140));
+  if (sc.video) for (const L of sc.lines) drawPlate(ctx, L, lt);
   for (const L of sc.lines) drawLine(ctx, L, TH, lt);
   for (const ic of sc.icons) {
     const p = eBack((lt - ic.ts) / 0.5); if (p <= 0) continue;
@@ -239,6 +247,82 @@ function drawScene(ctx, sc, lt) { // lt = czas od początku planszy; po sc.dur p
     ICONS[ic.fn](ctx, { ...TH }, lt); ctx.restore();
   }
   ctx.restore();
+}
+
+// ---------- plansza z filmem ----------
+const exitK = (sc, lt) => sc.last ? 0 : eIn((lt - sc.dur) / TR); // 0 -> 1 podczas odjazdu planszy
+const videoShift = (sc, lt) => -exitK(sc, lt) * H;
+function drawPlate(ctx, L, lt) { // jasna podkładka pod tekstem, żeby był czytelny na filmie
+  const a = eOut((lt - L.ts) / 0.4); if (a <= 0 || L.k === 'tag' || L.k === 's') return; // etykieta i pieczęć mają własne tło
+  let w, h = L.h;
+  if (L.k === 'logo') w = L.lw;
+  else if (L.k === 'b') { w = L.w; h += 48; }
+  else { meas.font = `${L.size}px ${L.k === 'd' ? FDISP : FNAR}`; w = Math.max(...(L.rows || [L.s]).map(r => meas.measureText(r).width)); if (L.k === 'c') w += L.box + 28; }
+  const x = L.k === 'logo' ? (L.full ? (W - w) / 2 : X0 + 30) : L.center && L.k !== 'b' && L.k !== 'c' && L.k !== 'p' ? (W - w) / 2 : X0;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = P.cream; const up = L.k === 'd' ? L.size * 0.1 : 0; // litery nagłówka sięgają wyżej niż jego ramka
+  rr(ctx, x - 24, L.y - 12 - up, w + 48, h + 24, 18); ctx.fill(); ctx.restore();
+}
+function drawVideo(ctx, sc, lt) {
+  if (!sc.video.img) return;
+  ctx.save(); ctx.globalAlpha = clamp(lt / 0.35); ctx.drawImage(sc.video.img, 0, videoShift(sc, lt), W, H); ctx.restore();
+}
+function drawCorner(ctx, sc, lt) { // wycinek stałego tła w prawym dolnym rogu, przykrywa film
+  const i = scenes.indexOf(sc), prev = scenes[i - 1], next = scenes[i + 1];
+  let k = 1;
+  if (!prev?.video) k = eOut(lt / 0.5);                 // wsuwa się, chyba że poprzednia plansza też była filmem
+  if (!next?.video) k *= 1 - exitK(sc, lt);             // chowa się razem z odjazdem filmu
+  if (k <= 0.001) return;
+  const w = MASV.tlo_szerokosc_px, top = CORNER_TOP, r = Math.min(130, w / 2), left = W - w;
+  ctx.save(); ctx.translate((1 - k) * (w + 30), (1 - k) * MASV.tlo_wysokosc_px * 0.4);
+  const shape = () => { ctx.beginPath(); ctx.moveTo(W + 40, top); ctx.lineTo(left + r, top); ctx.quadraticCurveTo(left, top, left, top + r); ctx.lineTo(left, H + 40); ctx.lineTo(W + 40, H + 40); ctx.closePath(); };
+  shape(); ctx.strokeStyle = P.green; ctx.lineWidth = 18; ctx.stroke();
+  ctx.save(); shape(); ctx.clip(); ctx.drawImage(BG, 0, 0); ctx.restore();
+  shape(); ctx.strokeStyle = P.ink; ctx.lineWidth = 5; ctx.stroke();
+  ctx.restore();
+}
+function ffRun(args, opts = {}) {
+  const r = spawnSync(ffmpeg, args, { maxBuffer: 1 << 29, ...opts });
+  if (r.error) throw r.error;
+  return r;
+}
+function loadVideos() { // długość i ścieżka dźwiękowa każdego filmu
+  for (const s of scenes) if (s.video) {
+    const v = s.video, src = /^https?:\/\//i.test(v.url) ? v.url : path.resolve(DIR, v.url);
+    if (src !== v.url && !fs.existsSync(src)) throw new Error(`Plansza ${s.nr}: nie ma pliku wideo ${src}`);
+    const info = ffRun(['-hide_banner', '-i', src]).stderr.toString();
+    const d = info.match(/Duration: (\d+):(\d+):([\d.]+)/);
+    if (!d || !/Stream #.*Video:/.test(info)) throw new Error(`Plansza ${s.nr}: nie można odczytać wideo ${src}\n${info.slice(-400)}`);
+    v.src = src; v.len = d[1] * 3600 + d[2] * 60 + Number(d[3]); v.hasAudio = /Stream #.*Audio:/.test(info);
+  }
+}
+let TMP = null;
+process.on('exit', () => { if (TMP) fs.rmSync(TMP, { recursive: true, force: true }); });
+async function prepareFrame(t) { // przed narysowaniem klatki: wczytaj odpowiednią klatkę filmu
+  const s = scenes.find(s => t >= s.start && t < s.end) || scenes[scenes.length - 1]; if (!s.video) return;
+  const v = s.video;
+  if (!v.dir) { // przy pierwszym użyciu: rozpakowanie klatek (kadr wypełnia cały ekran) do folderu tymczasowego
+    TMP = TMP || fs.mkdtempSync(path.join(os.tmpdir(), 'rolka-video-'));
+    v.dir = path.join(TMP, `plansza_${s.nr}`); fs.mkdirSync(v.dir);
+    const r = ffRun(['-v', 'error', '-i', v.src, '-t', `${s.total}`, '-an', '-vf', `fps=${FPS},scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`, '-q:v', '3', path.join(v.dir, '%05d.jpg')]);
+    v.count = fs.readdirSync(v.dir).length;
+    if (r.status !== 0 || !v.count) throw new Error(`Plansza ${s.nr}: błąd dekodowania wideo: ${r.stderr}`);
+  }
+  const n = Math.min(v.count, Math.max(1, Math.floor((t - s.start) * FPS + 1e-6) + 1)); // film krótszy niż plansza: zostaje ostatnia klatka
+  if (v.n !== n) { v.img = await loadImage(path.join(v.dir, `${String(n).padStart(5, '0')}.jpg`)); v.n = n; }
+}
+function mixVideo(L, R) { // dźwięk filmów; muzyka w tle cichnie, gdy film gra z dźwiękiem
+  for (const s of scenes) {
+    const v = s.video; if (!v || !v.hasAudio || v.volume <= 0) continue;
+    const r = ffRun(['-v', 'error', '-i', v.src, '-t', `${s.total}`, '-vn', '-f', 'f32le', '-ac', '2', '-ar', `${SR}`, '-']);
+    if (r.status !== 0) throw new Error(`Plansza ${s.nr}: nie można odczytać dźwięku wideo: ${r.stderr}`);
+    const a = new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length));
+    const st = Math.floor(s.start * SR), len = Math.floor(s.total * SR), ramp = SR * 0.3;
+    for (let i = 0; i < len && st + i < L.length; i++) {
+      const edge = clamp(Math.min(i, len - i) / ramp), duck = 1 - 0.75 * edge;
+      L[st + i] *= duck; R[st + i] *= duck;
+      if (2 * i + 1 < a.length) { L[st + i] += a[2 * i] * v.volume * edge; R[st + i] += a[2 * i + 1] * v.volume * edge; }
+    }
+  }
 }
 
 // ---------- stałe tło: papier + delikatny wzór (zęby i iskierki) ----------
@@ -282,11 +366,13 @@ function hand(ctx, x, y, thumb) {
 }
 function mascot(ctx, t, sc, lt, mouthEnv) {
   const prev = scenes[scenes.indexOf(sc) - 1], m = prev ? mix(mood(prev.mood), mood(sc.mood), eOut(lt / 0.45)) : mood(sc.mood);
-  const s = MAS.skala, bob = Math.sin(t * 2.4) * 7, hop = lt < 0.7 ? -Math.sin(clamp(lt / 0.7) * Math.PI) * 46 : 0;
+  const at = x => x.video ? MASV : MAS, from = at(prev || sc), to = at(sc), mv = eOut(lt / 0.5);
+  const px = lerp(from.x, to.x, mv), py = lerp(from.y, to.y, mv); // płynne przejście między pozycją na planszy i w rogu filmu
+  const s = lerp(from.skala, to.skala, mv), bob = Math.sin(t * 2.4) * 7, hop = lt < 0.7 ? -Math.sin(clamp(lt / 0.7) * Math.PI) * 46 : 0;
   const lean = Math.sin(t * 1.4) * 0.04, sq = lt < 0.7 ? 1 + Math.sin(clamp(lt / 0.7) * Math.PI * 2) * -0.035 : 1;
   // cień na „podłodze” (nie podskakuje razem z maskotką)
-  ctx.save(); ctx.translate(MAS.x, MAS.y + 190 * s); ctx.fillStyle = 'rgba(18,18,18,0.14)'; const sh = 1 - (-hop) / 160; ctx.beginPath(); ctx.ellipse(0, 0, 120 * s * sh, 22 * s * sh, 0, 0, 7); ctx.fill(); ctx.restore();
-  ctx.save(); ctx.translate(MAS.x, MAS.y + bob + hop); ctx.scale(s, s * sq); ctx.rotate(lean);
+  ctx.save(); ctx.translate(px, py + 190 * s); ctx.fillStyle = 'rgba(18,18,18,0.14)'; const sh = 1 - (-hop) / 160; ctx.beginPath(); ctx.ellipse(0, 0, 120 * s * sh, 22 * s * sh, 0, 0, 7); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(px, py + bob + hop); ctx.scale(s, s * sq); ctx.rotate(lean);
   ctx.lineJoin = 'round';
   // ręce (za ciałem)
   const waveY = m.wave * Math.sin(t * 9) * 22, waveX = m.wave * Math.cos(t * 9) * 8;
@@ -296,7 +382,7 @@ function mascot(ctx, t, sc, lt, mouthEnv) {
   toothPath(ctx); hatch(ctx, -112, -140, -58, 160, 12);
   ctx.fillStyle = 'rgba(255,255,255,0.0)';
   // twarz
-  const gaze = -4, blink = (t % 3.7) < 0.13 ? 0.1 : 1;
+  const gaze = px < W / 2 ? 4 : -4, blink = (t % 3.7) < 0.13 ? 0.1 : 1;
   for (const ex of [-36, 36]) {
     ctx.fillStyle = P.ink; ctx.beginPath(); ctx.ellipse(ex + gaze, -38, 12, 19 * blink, 0, 0, 7); ctx.fill();
     if (blink > 0.5) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + gaze + 4, -45, 4.5, 0, 7); ctx.fill(); }
@@ -327,7 +413,9 @@ function frame(t) {
   let i = scenes.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = scenes.length - 1;
   const sc = scenes[i], lt = t - sc.start;
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.drawImage(BG, 0, 0);
+  if (sc.video) drawVideo(ctx, sc, lt);
   drawScene(ctx, sc, lt);
+  if (sc.video) drawCorner(ctx, sc, lt);
   mascot(ctx, t, sc, lt, envAt(sc, t));
   ctx.restore();
   ctx.imageSmoothingEnabled = false; ctx.drawImage(NOISE[Math.floor(t * 12) % 4], 0, 0, W, H); ctx.imageSmoothingEnabled = true;
@@ -380,6 +468,7 @@ function makeAudio() {
   for (const sc of scenes) for (const p of sc.pops) add(sc.start + p, 0.18, (t, pp) => Math.sin(2 * Math.PI * (500 + 700 * pp) * t) * Math.exp(-t * 22), 0.18);
   for (const sc of scenes) for (const p of sc.ticks) add(sc.start + p, 0.05, (t) => (Math.random() * 2 - 1) * Math.exp(-t * 120), 0.12);
   for (const sc of scenes) for (const p of sc.thumps) add(sc.start + p, 0.22, (t) => (Math.sin(2 * Math.PI * (110 - 50 * t * 4) * t) + (Math.random() * 2 - 1) * 0.25) * Math.exp(-t * 18), 0.45); // stempel
+  mixVideo(L, R); // przed lektorem, więc dźwięk filmu też cichnie pod głosem
   mixVoice(L, R);
   const fi = SR * 1.0, fo = SR * 1.5; for (let i = 0; i < n; i++) { const g = Math.min(1, i / fi) * Math.min(1, (n - i) / fo); L[i] *= g; R[i] *= g; }
   const buf = Buffer.alloc(n * 8); for (let i = 0; i < n; i++) { buf.writeFloatLE(Math.max(-1, Math.min(1, L[i])), i * 8); buf.writeFloatLE(Math.max(-1, Math.min(1, R[i])), i * 8 + 4); }
@@ -392,14 +481,20 @@ function arg(name) { const i = process.argv.indexOf('--' + name); return i < 0 ?
 (async () => {
   LOGO = await loadImage(path.join(__dirname, 'assets', 'logo.svg'));
   if (!arg('bez-lektora')) loadVoices();
+  loadVideos();
   layout();
+  for (const s of scenes) if (s.video) {
+    console.log(`plansza ${s.nr}: wideo ${s.video.len.toFixed(1)} s, plansza ${s.dur.toFixed(1)} s, dźwięk ${!s.video.hasAudio ? 'brak w pliku' : s.video.volume > 0 ? 'volume ' + s.video.volume : 'wyciszony'}`);
+    if (s.dur > s.video.len + 0.1) console.log(`UWAGA: plansza ${s.nr} jest dłuższa niż film, na końcu zostanie zatrzymana ostatnia klatka`);
+  }
   const limit = MAS_TOP; // treść nie powinna zjeżdżać na wysokość maskotki
   console.log('dolna krawędź plansz (px):', scenes.map(s => Math.round(s.endY)).join(' / '), `| maskotka od ${Math.round(MAS_TOP)} px`);
-  for (const s of scenes) if (limit && s.endY > limit) console.log(`UWAGA: plansza ${s.nr} sięga ${Math.round(s.endY)} px i może nachodzić na maskotkę (od ${limit} px)`);
+  for (const s of scenes) if (s.video && s.endY > CORNER_TOP) console.log(`UWAGA: plansza ${s.nr} sięga ${Math.round(s.endY)} px i może nachodzić na róg z maskotką (od ${CORNER_TOP} px)`);
+  for (const s of scenes) if (!s.video && limit && s.endY > limit) console.log(`UWAGA: plansza ${s.nr} sięga ${Math.round(s.endY)} px i może nachodzić na maskotkę (od ${limit} px)`);
   console.log('plansze (start s):', scenes.map(s => s.start.toFixed(1)).join(' / '), '| razem', DUR, 's');
   const PREV = path.join(DIR, 'preview'); fs.mkdirSync(PREV, { recursive: true });
   const still = arg('still');
-  if (still) { const t = parseFloat(still); frame(t); const f = path.join(PREV, `klatka_${t}.png`); fs.writeFileSync(f, canvas.toBuffer('image/png')); console.log('done', f); return; }
+  if (still) { const t = parseFloat(still); await prepareFrame(t); frame(t); const f = path.join(PREV, `klatka_${t}.png`); fs.writeFileSync(f, canvas.toBuffer('image/png')); console.log('done', f); return; }
   let from = 0, to = DUR, out = OUT;
   const sc = arg('scene');
   if (sc) { const s = scenes[parseInt(sc) - 1]; if (!s) throw new Error('Brak planszy ' + sc); from = s.start; to = s.end; out = path.join(PREV, `plansza_${sc}.mp4`); }
@@ -413,6 +508,6 @@ function arg(name) { const i = process.argv.indexOf('--' + name); return i < 0 ?
     '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', draft ? 'ultrafast' : 'medium', '-crf', draft ? '28' : '23', ...(draft ? [] : ['-maxrate', '4M', '-bufsize', '8M']),
     '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const f0 = Math.round(from * FPS), f1 = Math.round(to * FPS);
-  for (let f = f0; f < f1; f++) { frame(f / FPS); const data = canvas.data(); if (!ff.stdin.write(Buffer.from(data.buffer, data.byteOffset, data.byteLength))) await new Promise(r => ff.stdin.once('drain', r)); }
+  for (let f = f0; f < f1; f++) { await prepareFrame(f / FPS); frame(f / FPS); const data = canvas.data(); if (!ff.stdin.write(Buffer.from(data.buffer, data.byteOffset, data.byteLength))) await new Promise(r => ff.stdin.once('drain', r)); }
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); fs.unlinkSync(audioPath); console.log('done', out);
 })();

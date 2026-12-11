@@ -1,0 +1,50 @@
+{
+  "_opis": "Rolka z maskotką Pan Ząbek: ",
+  "projekt": {
+    "tytul": "Prezentacja gabinetu",
+    "plik_wynikowy": "gabinet.mp4"
+  },
+  "ustawienia": {
+    "lektor_start_s": 0.7,
+    "lektor_koniec_s": 0.6,
+    "przejazd_s": 0.6,
+    "tempo_czytania_s_na_slowo": 0.3,
+    "wzor_tla": { "przezroczystosc": 0.07, "odstep_px": 200 },
+    "maskotka": { "nazwa": "Pan Ząbek", "x": 790, "y": 1490, "skala": 1.25 }
+  },
+  "audio": {
+    "lektor": {
+      "voice_id": "2AI3SLYKkKZsvZEiHd3D",
+      "plan": { "model": "eleven_multilingual_v2" }
+    }
+  },
+  "plansze": [
+    {
+      "nr": 1,
+      "rola": "wstep",
+      "typ": "video",
+      "url": "video/VID_20261211_162625.mp4",
+      "dlugosc_s": 14,
+      "nastroj": "kciuk",
+      "lektor": "Tak wygląda nasz gabinet.",
+      "linie": [
+        { "typ": "etykieta", "tekst": "ZOBACZ NASZ GABINET" },
+        { "typ": "naglowek", "tekst": "BEZ STRESU", "odstep_przed": 30 }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 2,
+      "rola": "cta",
+      "nastroj": "macha",
+      "lektor": "Kiedy ostatnio byłeś na kontroli? Stomatologia w Centrum Ogrodowa zaprasza. Mamy krótkie terminy.",
+      "linie": [
+        { "typ": "logo", "pelna_szerokosc": true },
+        { "typ": "naglowek", "tekst": "KIEDY OSTATNIO\nBYŁEŚ NA KONTROLI?", "odstep_przed": 40, "odstep_miedzy_wierszami": 10, "wysrodkuj": true },
+        { "typ": "etykieta", "tekst": "KRÓTKIE TERMINY", "odstep_przed": 40, "wysrodkuj": true },
+        { "typ": "linia", "tekst": "UMÓW WIZYTĘ: (TELEFON DO UZUPEŁNIENIA)", "odstep_przed": 30, "wysrodkuj": true }
+      ],
+      "ikony": []
+    }
+  ]
+}

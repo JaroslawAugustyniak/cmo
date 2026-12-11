@@ -236,6 +236,39 @@ Pola planszy dodatkowe względem rolki lekarza:
 
 Nowy typ linii: `pieczec` (`tekst`, `wariant`: `mit` albo `fakt`), czyli „przybijany” stempel. Typu `zdjecie` nie ma. Ikony: `zab`, `iskra`, `warn`, `phone`, `clock`. Treść planszy nie powinna sięgać maskotki; renderer wypisuje ostrzeżenie, jeśli tak jest.
 
+#### Plansza z filmem
+
+Film wypełnia cały ekran (kadr jest przycinany do pionu), a w prawym dolnym rogu wsuwa się wycinek tła z maskotką.
+
+```json
+{
+  "nr": 3,
+  "typ": "video",
+  "url": "video/gabinet.mp4",
+  "volume": 0,
+  "dlugosc_s": 8,
+  "nastroj": "kciuk",
+  "lektor": "Tak wygląda nasz gabinet.",
+  "linie": [
+    { "typ": "etykieta", "tekst": "ZOBACZ NASZ GABINET" },
+    { "typ": "naglowek", "tekst": "BEZ STRESU", "odstep_przed": 30 }
+  ],
+  "ikony": []
+}
+```
+
+| Pole | Znaczenie |
+|---|---|
+| `typ` | `video` |
+| `url` | plik wideo: ścieżka względem folderu `rolka/` albo adres `https://...` |
+| `volume` | głośność dźwięku filmu: `0` wyciszony, `1` oryginalna (domyślnie 1) |
+| `dlugosc_s` | ile sekund filmu pokazać; bez tego pola cały film |
+
+- `nastroj`, `lektor`, `linie` i `ikony` działają jak w zwykłej planszy; `linie` można pominąć. Teksty dostają jasne podkładki.
+- Film jest odtwarzany od początku. Jeśli plansza jest dłuższa niż film (np. przez długiego lektora), na końcu zostaje ostatnia klatka.
+- Gdy film gra z dźwiękiem, muzyka w tle cichnie, a pod lektorem cichnie także film.
+- Róg i maskotkę na nim można przestawić w `ustawienia.maskotka_video`: `x`, `y`, `skala`, `tlo_szerokosc_px` (270), `tlo_wysokosc_px` (350).
+
 Czasy: `pojawia_sie_s` ustawia ręcznie sekundę elementu (wtedy tempo nie jest dopasowywane do głosu); `dlugosc_s` wymusza minimalną długość planszy, a nagranie może ją wydłużyć.
 
 ---
