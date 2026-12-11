@@ -55,3 +55,4 @@ docker/mysql/*.sql
 .idea/
 feniksfinanse-db-2026-02-18.zip
 u434154286_JiUA8.sql
+*.mp4
