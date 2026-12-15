@@ -95,14 +95,58 @@ def skopiowane(tekst, zrodlo):
     return wynik
 
 
+LINK = re.compile(r"\[[^\]]+\]\((https?://[^\s)]+)\)")
+# Zwroty i znaki typowe dla tekstów z modelu językowego (wzorzec, nazwa w raporcie).
+NAWYKI_LLM = [
+    (r"—| – ", "myślnik w zdaniu"),
+    (r"\bwarto (?:pamiętać|wiedzieć|zauważyć|podkreślić|dodać|zaznaczyć)", "„warto pamiętać/wiedzieć...”"),
+    (r"\bnależy (?:pamiętać|podkreślić|zaznaczyć)", "„należy pamiętać...”"),
+    (r"\bw dzisiejszych czasach|\bw dzisiejszym świecie|\bw dobie\b", "„w dzisiejszych czasach”"),
+    (r"\bpodsumowując\b|\breasumując\b", "„podsumowując”"),
+    (r"\bkluczow\w+|\bkompleksow\w+|\bholistyczn\w+", "„kluczowy/kompleksowy/holistyczny”"),
+    (r"\bodgrywa\w* (?:\w+ )?rol[ęe]", "„odgrywa rolę”"),
+    (r"\bnie tylko\b[^.?!]{0,80}\b(?:ale (?:także|również)|lecz)\b", "„nie tylko..., ale także”"),
+    (r"\bto nie (?:tylko|jest)\b[^.?!]{0,60}, (?:to|a)\b", "„to nie X, to Y”"),
+    (r"\bpamiętaj[,:]", "„pamiętaj, ...”"),
+]
+
+
+def nawyki_llm(tekst):
+    wynik = []
+    for wzorzec, nazwa in NAWYKI_LLM:
+        for m in re.finditer(wzorzec, tekst, re.I):
+            okolica = jedna_linia(tekst[max(0, m.start() - 40):m.end() + 40])
+            wynik.append(f"Styl ({nazwa}): „...{okolica}...”")
+    return wynik
+
+
+def kontrola_linkow(tekst, otwarte):
+    """Linki w treści: otwarte przez Claude i z listy źródeł albo z serwisu placówki; min. jeden do gov.pl."""
+    domeny, problemy = dozwolone_domeny(), []
+    linki = LINK.findall(tekst)
+    for url in dict.fromkeys(linki):
+        if domena_ok(url, ["centrumogrodowa.pl"]):
+            continue
+        if not domena_ok(url, domeny) or url.rstrip("/") not in otwarte:
+            problemy.append(f"Link w treści do sprawdzenia (spoza listy lub nieotwarty): {url}")
+    if not any(domena_ok(u, ["gov.pl"]) for u in linki):
+        problemy.append("Brak w treści linku do gov.pl (wymagany przy zasadach prawnych i NFZ).")
+    return problemy
+
+
 def kontrola(art, otwarte):
     domeny = dozwolone_domeny()
     caly = "\n".join([art["wstep"], art["tresc_markdown"]] + [f["odpowiedz"] for f in art["faq"]])
-    problemy, zrodla = [], []
+    problemy, zrodla = kontrola_linkow(caly, otwarte), []
+    problemy += nawyki_llm("\n".join([art["tytul"], art["meta_opis"], caly] +
+                                     [f["pytanie"] for f in art["faq"]] +
+                                     [art["post_social"]["facebook"], art["post_social"]["instagram"]]))
+    caly = re.sub(r"\]\(https?://[^\s)]+\)", "]", caly)  # adresy nie liczą się jako tekst
     for z in art["zrodla"]:
         url = z["url"]
         uwagi = []
-        if not domena_ok(url, domeny):
+        wlasna = domena_ok(url, ["centrumogrodowa.pl"])  # strona placówki: adres, godziny, gabinety
+        if not wlasna and not domena_ok(url, domeny):
             uwagi.append("domena spoza listy zweryfikowanych źródeł")
         if url.rstrip("/") not in otwarte:
             uwagi.append("Claude nie otworzył tej strony")
@@ -113,10 +157,11 @@ def kontrola(art, otwarte):
         if kopie:
             uwagi.append(f"identyczne fragmenty: {len(kopie)}")
             problemy += [f"Fragment zbieżny z {url}: „{k}”" for k in kopie]
-        if not domena_ok(url, domeny) or url.rstrip("/") not in otwarte:
+        if not (wlasna or domena_ok(url, domeny)) or url.rstrip("/") not in otwarte:
             problemy.append(f"Źródło do wymiany lub ręcznej weryfikacji: {url}")
         zrodla.append({**z, "kontrola": "; ".join(uwagi) or
-                       "domena z listy, strona otwarta, brak identycznych fragmentów"})
+                       f"{'strona placówki' if wlasna else 'domena z listy'}, strona otwarta, "
+                       "brak identycznych fragmentów"})
     if not any(domena_ok(z["url"], domeny) and z["url"].rstrip("/") in otwarte for z in art["zrodla"]):
         problemy.insert(0, "NIE PUBLIKOWAĆ: brak choć jednego otwartego źródła z listy zweryfikowanych.")
     return zrodla, problemy
@@ -172,7 +217,20 @@ TEMAT: {temat}
 
 Oryginalność:
 - Pisz własnymi słowami i we własnym układzie: streszczaj i łącz informacje, nie tłumacz ani nie parafrazuj zdanie po zdaniu jednego źródła.
-- Nie kopiuj zdań. Powołuj się na źródło w tekście ("według NFZ..."), a link zostaw w "zrodla".
+- Nie kopiuj zdań.
+
+Linki w treści:
+- Wstawiaj linki Markdown [opis](adres) bezpośrednio w "tresc_markdown" i w odpowiedziach FAQ, przy zdaniu, którego dotyczą.
+- Każda informacja o prawach pacjenta, przepisach, programach, refundacji, wieku uprawniającym i terminach ma link do strony w domenie gov.pl (np. pacjent.gov.pl, gov.pl/web/zdrowie, nfz.gov.pl), która to potwierdza.
+- Linkuj tylko strony otwarte przez WebFetch i podane też w "zrodla". Opis linku mówi, co czytelnik tam znajdzie (nigdy "tutaj" ani goły adres).
+- 3-8 linków w treści, bez powtarzania tego samego adresu w sąsiednich akapitach.
+
+Język:
+- Prosty, dla przeciętnego dorosłego, ale nie infantylny: bez zdrobnień, wykrzykników, pouczania i udawanej poufałości.
+- Krótkie zdania (zwykle do 20 słów), strona czynna, zwroty do czytelnika wprost. Konkrety zamiast ogólników.
+- Termin medyczny lub urzędowy wyjaśnij przy pierwszym użyciu; skrót rozwiń.
+- Pisz jak redaktor, nie jak model językowy. Zakazane: myślniki (— i " – ") w zdaniach; "warto pamiętać/wiedzieć/podkreślić", "należy pamiętać", "pamiętaj,"; "w dzisiejszych czasach", "w dobie"; "podsumowując"; "kluczowy", "kompleksowy", "holistyczny", "odgrywa rolę"; konstrukcje "nie tylko..., ale także" i "to nie X, to Y".
+- Nie zaczynaj od ogólnej zapowiedzi ani pytania retorycznego, nie kończ streszczeniem ani morałem. Nie grupuj wyliczeń na siłę po trzy, nie pogrubiaj haseł na początku punktów.
 
 Treść:
 - Około {dlugosc} słów, krótkie akapity, śródtytuły "##", listy tam, gdzie pomagają.

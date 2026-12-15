@@ -238,6 +238,23 @@ def znajdz_claude():
     return max(kandydaci, key=lambda p: [int(x) for x in re.findall(r"claude-code-(\d+)\.(\d+)\.(\d+)", p)[0]])
 
 
+def opis_zuzycia(koniec):
+    """Tokeny i koszt z końcowego zdarzenia Claude, sumowane po wszystkich użytych modelach."""
+    modele = list((koniec.get("modelUsage") or {}).values())
+    pola = ("inputTokens", "outputTokens", "cacheCreationInputTokens", "cacheReadInputTokens")
+    if modele:
+        we, wy, zapis, odczyt = (sum(m.get(k, 0) for m in modele) for k in pola)
+    else:
+        u = koniec.get("usage") or {}
+        we, wy, zapis, odczyt = (u.get(k, 0) for k in ("input_tokens", "output_tokens",
+                                                       "cache_creation_input_tokens", "cache_read_input_tokens"))
+    liczba = lambda n: f"{n:,}".replace(",", " ")
+    koszt = koniec.get("total_cost_usd")
+    return (f"razem {liczba(we + wy + zapis + odczyt)} tokenów (wejście {liczba(we)}, wyjście {liczba(wy)}, "
+            f"zapis do pamięci podręcznej {liczba(zapis)}, odczyt z niej {liczba(odczyt)}); "
+            f"koszt {'nieznany' if koszt is None else f'{koszt:.2f} USD'} (wg cennika API)")
+
+
 def uruchom_claude(prompt, schema, narzedzia="", model=None):
     """Zwraca (wynik zgodny ze schematem, tekst wyników narzędzi, adresy otwarte przez WebFetch)."""
     cmd = [znajdz_claude(), "-p", "--output-format", "stream-json", "--verbose",
@@ -276,6 +293,9 @@ def uruchom_claude(prompt, schema, narzedzia="", model=None):
         proc.wait()
         errf.seek(0)
         stderr = errf.read()
+    if koniec:  # także przy błędzie: tokeny zostały zużyte
+        uruchom_claude.zuzycie = opis_zuzycia(koniec)
+        print(f"Zużycie: {uruchom_claude.zuzycie}", flush=True)
     if not koniec or koniec.get("is_error") or not koniec.get("structured_output"):
         powod = (koniec or {}).get("result") or (koniec or {}).get("subtype") or stderr[-800:]
         blad(f"Claude nie zwrócił wyniku: {powod}")

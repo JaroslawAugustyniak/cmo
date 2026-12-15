@@ -10,6 +10,29 @@ html body {
         display: none;
     }
 
+    .type-team .linia-czasu{
+      margin-left:1rem;
+
+      .item{
+        flex-direction: column;
+        margin-left:2rem;
+
+        .rok{
+          flex: 0 0 auto;
+          text-align: left;
+          padding-right: 1.875rem;
+        }
+
+        .desc{
+          padding-left: 0rem;
+        }
+
+        &:before{
+          left:-2.3125rem;
+        }
+      }
+    }
+
     #buttons_cta{
                 position: fixed;
                 display: flex;

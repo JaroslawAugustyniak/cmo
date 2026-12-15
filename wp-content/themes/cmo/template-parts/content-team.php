@@ -94,9 +94,16 @@ endif;
 
 
             <?php endif; ?>
-
-                <p>Dzień przyjęć: <?=get_field('dni_przyjec', $post->ID)?></p>
-                <p>Pacjenci: <?=get_field('pacjenci', $post->ID)?>   </p>
+            <?php 
+            $dni_przyjec = get_field('dni_przyjec', $post->ID);
+            if($dni_przyjec): ?>
+                <p>Dni przyjęć: <?=$dni_przyjec?>   </p>
+            <?php endif; ?>
+            <?php 
+            $pacjenci = get_field('pacjenci', $post->ID);
+            if($pacjenci): ?>
+                <p>Pacjenci: <?=$pacjenci?>   </p>
+            <?php endif; ?>
             </div>
             
 
