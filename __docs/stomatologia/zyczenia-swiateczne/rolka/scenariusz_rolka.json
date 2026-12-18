@@ -1,0 +1,171 @@
+{
+  "_opis": "Życzenia świąteczne Centrum Medycznego Ogrodowa dla pacjentów. Tła: plansze \"typ\": \"animacja\" (__tools/rolka_maskotka/animacje.js).",
+  "projekt": {
+    "tytul": "Życzenia świąteczne",
+    "plik_wynikowy": "zyczenia_swiateczne.mp4"
+  },
+  "ustawienia": {
+    "lektor_start_s": 0.7,
+    "lektor_koniec_s": 0.6,
+    "przejazd_s": 0.6,
+    "tempo_czytania_s_na_slowo": 0.3,
+    "maskotka": {
+      "nazwa": "Pan doktor",
+      "postac": "doktor",
+      "x": 840,
+      "y": 1600,
+      "skala": 1.0,
+      "czapka": "mikolaj"
+    }
+  },
+  "audio": {
+    "lektor": {
+      "voice_id": "2AI3SLYKkKZsvZEiHd3D",
+      "plan": {
+        "model": "eleven_multilingual_v2"
+      }
+    }
+  },
+  "plansze": [
+    {
+      "nr": 1,
+      "rola": "wstep",
+      "typ": "animacja",
+      "animacja": "sanie",
+      "dlugosc_s": 6,
+      "nastroj": "radosny",
+      "lektor": "Nadchodzą święta. To czas spotkań z bliskimi.",
+      "linie": [
+        {
+          "typ": "etykieta",
+          "tekst": "ŚWIĄTECZNE ŻYCZENIA",
+          "wysrodkuj": true
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "NADCHODZĄ\nŚWIĘTA",
+          "odstep_przed": 40,
+          "odstep_miedzy_wierszami": 10,
+          "wysrodkuj": true
+        },
+        {
+          "typ": "linia",
+          "tekst": "CZAS SPOTKAŃ Z BLISKIMI",
+          "odstep_przed": 40,
+          "wysrodkuj": true
+        }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 2,
+      "rola": "zguba",
+      "typ": "animacja",
+      "animacja": "zguba",
+      "dlugosc_s": 6,
+      "nastroj": "zdziwiony",
+      "lektor": "Po intensywnym roku warto zwolnić i zatrzymać się na chwilę.",
+      "linie": [
+        {
+          "typ": "naglowek",
+          "tekst": "ZATRZYMAJMY\nSIĘ NA CHWILĘ",
+          "rozmiar": 100,
+          "odstep_miedzy_wierszami": 10,
+          "wysrodkuj": true
+        },
+        {
+          "typ": "linia",
+          "tekst": "PO INTENSYWNYM ROKU",
+          "odstep_przed": 40,
+          "wysrodkuj": true
+        }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 3,
+      "rola": "ladowanie",
+      "typ": "animacja",
+      "animacja": "ladowanie",
+      "dlugosc_s": 6.5,
+      "nastroj": "mysli",
+      "lektor": "Pomyślmy o tym, co najważniejsze: o zdrowiu i obecności bliskich.",
+      "linie": [
+        {
+          "typ": "naglowek",
+          "tekst": "TO, CO\nNAJWAŻNIEJSZE",
+          "odstep_miedzy_wierszami": 10,
+          "wysrodkuj": true,
+          "rozmiar": 100
+        },
+        {
+          "typ": "linia",
+          "tekst": "ZDROWIE I OBECNOŚĆ BLISKICH",
+          "odstep_przed": 40,
+          "wysrodkuj": true
+        }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 4,
+      "rola": "gwiazda",
+      "typ": "animacja",
+      "animacja": "gwiazda",
+      "dlugosc_s": 7,
+      "nastroj": "zdziwiony",
+      "lektor": "Życzymy Państwu spokoju i radości na świąteczne dni.",
+      "linie": [
+        {
+          "typ": "naglowek",
+          "tekst": "SPOKOJU\nI RADOŚCI",
+          "rozmiar": 100,
+          "wysrodkuj": true
+        },
+        {
+          "typ": "linia",
+          "tekst": "NA ŚWIĄTECZNE DNI",
+          "odstep_przed": 40,
+          "wysrodkuj": true
+        }
+      ],
+      "ikony": []
+    },
+    {
+      "nr": 5,
+      "rola": "zyczenia",
+      "typ": "animacja",
+      "animacja": "final",
+      "dlugosc_s": 9,
+      "nastroj": "macha",
+      "lektor": "Wesołych Świąt i dużo zdrowia w nowym roku życzy zespół Centrum Medycznego Ogrodowa.",
+      "linie": [
+        {
+          "typ": "logo",
+          "pelna_szerokosc": true
+        },
+        {
+          "typ": "naglowek",
+          "tekst": "WESOŁYCH\nŚWIĄT",
+          "rozmiar": 115,
+          "odstep_przed": 30,
+          "odstep_miedzy_wierszami": 10,
+          "wysrodkuj": true
+        },
+        {
+          "typ": "linia",
+          "tekst": "I ZDROWIA W 2027 ROKU",
+          "odstep_przed": 40,
+          "wysrodkuj": true
+        },
+        {
+          "typ": "linia",
+          "tekst": "ŻYCZY ZESPÓŁ NASZEJ PLACÓWKI",
+          "odstep_przed": 30,
+          "wysrodkuj": true
+        }
+      ],
+      "ikony": []
+    }
+  ]
+}

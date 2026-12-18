@@ -7,6 +7,9 @@
 //   --draft                -> połowa rozdzielczości, szybki preset (podgląd)
 //   --bez-lektora          -> pomija nagrania lektora
 // Plansza z filmem: "typ": "video", "url": "plik.mp4" (względem folderu rolka/ albo http), "volume": 0..1.
+// Plansza z animacją w tle: "typ": "animacja", "animacja": nazwa sceny z animacje.js.
+// "maskotka": { "postac": "doktor" } zamienia Pana Ząbka na Pana Doktora (maskotka całej kliniki).
+// "maskotka": { "czapka": "mikolaj" } w ustawieniach zakłada Panu Ząbkowi czapkę Mikołaja.
 const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
@@ -14,6 +17,7 @@ const os = require('os');
 const path = require('path');
 const ffmpeg = require('ffmpeg-static');
 const { voiceFile, katalog } = require('./lektor');
+const animacje = require('./animacje');
 const DIR = katalog();
 
 const FD = path.join(__dirname, 'node_modules', '@fontsource');
@@ -63,6 +67,9 @@ function toothPath(ctx) {
   ctx.bezierCurveTo(-88, 40, -108, 0, -106, -58);
   ctx.bezierCurveTo(-104, -138, -30, -128, 0, -95);
   ctx.closePath();
+}
+function heartPath(ctx) { // motyw tła dla Pana Doktora
+  ctx.beginPath(); ctx.moveTo(0, 100); ctx.bezierCurveTo(-150, 0, -110, -130, 0, -55); ctx.bezierCurveTo(110, -130, 150, 0, 0, 100); ctx.closePath();
 }
 function hatch(ctx, x0, y0, x1, y1, step = 14) { // kreskowanie obcięte do bieżącej ścieżki
   ctx.save(); ctx.clip(); ctx.beginPath(); ctx.rect(x0, y0, x1 - x0, y1 - y0); ctx.clip(); ctx.strokeStyle = P.ink; ctx.lineWidth = 3;
@@ -114,6 +121,7 @@ function fitSize(s, size, maxW, fam) { meas.font = `${size}px ${fam}`; const w =
 const TYP = { checkbox: 'c', naglowek: 'd', linia: 'n', akapit: 'p', etykieta: 'tag', dymek: 'b', logo: 'logo', pieczec: 's' };
 const scenes = SCEN.plansze.map(p => {
   if (p.typ === 'video' && !p.url) throw new Error(`Plansza ${p.nr}: plansza typu "video" wymaga pola "url"`);
+  if (p.typ === 'animacja' && !animacje.nazwy.includes(p.animacja)) throw new Error(`Plansza ${p.nr}: "animacja" musi być jedną z: ${animacje.nazwy.join(', ')}`);
   const lines = (p.linie || []).map((l, i) => {
     const k = TYP[l.typ]; if (!k) throw new Error(`Plansza ${p.nr}: nieznany typ linii „${l.typ}”`);
     const L = { k, s: l.tekst || '', c: l.akcent ? 'g' : undefined, strike: l.przekreslenie, variant: l.wariant };
@@ -133,7 +141,7 @@ const scenes = SCEN.plansze.map(p => {
   for (const ic of icons) { if (ic.top) { let y = 190; for (const L of lines) { if (y > 330 || lines[0].k === 'logo') break; L.maxW = 620; y += L.k === 'tag' ? 100 : 150; } } else lines[ic.at].maxW = 730; }
   for (const L of lines) if (L.userW) L.maxW = L.userW;
   const video = p.typ === 'video' ? { url: p.url, volume: Math.max(0, p.volume ?? 1) } : null;
-  return { nr: p.nr, video, mood: p.nastroj || 'radosny', fixed: p.dlugosc_s, startY: p.start_y_px, lektorStart: p.lektor_start_s, lektorEnd: p.lektor_koniec_s, lines, icons };
+  return { nr: p.nr, video, anim: p.typ === 'animacja' ? p.animacja : null, mood: p.nastroj || 'radosny', fixed: p.dlugosc_s, startY: p.start_y_px, lektorStart: p.lektor_start_s, lektorEnd: p.lektor_koniec_s, lines, icons };
 });
 
 function splitHeads(sc) {
@@ -170,7 +178,7 @@ function buildScene(sc) {
     y += L.h;
   });
   // wyśrodkowanie w pionie nad maskotką (wyłączone, gdy podano start_y_px)
-  const top = sc.startY ?? 190, area = MAS_TOP - 190, off = sc.startY != null || sc.video ? 0 : clamp((area - (y - top)) * 0.35, 0, 300);
+  const top = sc.startY ?? 190, area = MAS_TOP - 190, off = sc.startY != null || sc.video || sc.anim ? 0 : clamp((area - (y - top)) * 0.35, 0, 300);
   if (off) { for (const L of sc.lines) L.y += off; y += off; sc.off = off; }
   sc.endY = y;
   // 2) czasy: tempo czytania dopasowane do nagrania (jeśli jest i nie ma ręcznych pojawia_sie_s)
@@ -238,8 +246,8 @@ function drawLine(ctx, L, th, lt) {
 }
 
 function drawScene(ctx, sc, lt) { // lt = czas od początku planszy; po sc.dur plansza odjeżdża do góry
-  ctx.save(); ctx.translate(0, sc.video ? videoShift(sc, lt) : -exitK(sc, lt) * (sc.endY + 140));
-  if (sc.video) for (const L of sc.lines) drawPlate(ctx, L, lt);
+  ctx.save(); ctx.translate(0, sc.video || sc.anim ? videoShift(sc, lt) : -exitK(sc, lt) * (sc.endY + 140));
+  if (sc.video || sc.anim) for (const L of sc.lines) drawPlate(ctx, L, lt);
   for (const L of sc.lines) drawLine(ctx, L, TH, lt);
   for (const ic of sc.icons) {
     const p = eBack((lt - ic.ts) / 0.5); if (p <= 0) continue;
@@ -265,6 +273,10 @@ function drawPlate(ctx, L, lt) { // jasna podkładka pod tekstem, żeby był czy
 function drawVideo(ctx, sc, lt) {
   if (!sc.video.img) return;
   ctx.save(); ctx.globalAlpha = clamp(lt / 0.35); ctx.drawImage(sc.video.img, 0, videoShift(sc, lt), W, H); ctx.restore();
+}
+function drawAnim(ctx, sc, t) {
+  const lt = t - sc.start;
+  ctx.save(); ctx.globalAlpha = clamp(lt / 0.35); ctx.translate(0, videoShift(sc, lt)); animacje.rysuj(ctx, sc.anim, lt / sc.dur, t); ctx.restore();
 }
 function drawCorner(ctx, sc, lt) { // wycinek stałego tła w prawym dolnym rogu, przykrywa film
   const i = scenes.indexOf(sc), prev = scenes[i - 1], next = scenes[i + 1];
@@ -331,7 +343,7 @@ const BG = (() => {
   const step = WZOR.odstep_px; x.globalAlpha = WZOR.przezroczystosc; x.strokeStyle = P.ink; x.lineWidth = 5; x.lineJoin = 'round'; x.lineCap = 'round';
   for (let row = -1, r = 0; row * step < H + step; row++, r++) for (let col = -1; col * step < W + step; col++) {
     const cx = col * step + (r % 2 ? step / 2 : 0), cy = row * step + step / 2, rot = ((row + col) % 2 ? 1 : -1) * 0.28;
-    x.save(); x.translate(cx, cy); x.rotate(rot); x.scale(0.28, 0.28); x.lineWidth = 5 / 0.28; toothPath(x); x.stroke(); x.restore();
+    x.save(); x.translate(cx, cy); x.rotate(rot); x.scale(0.28, 0.28); x.lineWidth = 5 / 0.28; (MAS.postac === 'doktor' ? heartPath : toothPath)(x); x.stroke(); x.restore();
     x.save(); x.translate(cx + step / 2, cy + step / 2 * (r % 2 ? -1 : 1)); x.lineWidth = 5; x.beginPath(); x.moveTo(-9, 0); x.lineTo(9, 0); x.moveTo(0, -9); x.lineTo(0, 9); x.stroke(); x.restore();
   }
   return c;
@@ -359,10 +371,30 @@ function arm(ctx, sx, sy, hx, hy, bend) {
   ctx.lineCap = 'round'; ctx.strokeStyle = P.ink; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.stroke();
   ctx.strokeStyle = P.tooth; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.stroke();
 }
-function hand(ctx, x, y, thumb) {
-  ctx.lineWidth = 7; ctx.strokeStyle = P.ink; ctx.fillStyle = P.tooth;
+function hand(ctx, x, y, thumb, fill = P.tooth) {
+  ctx.lineWidth = 7; ctx.strokeStyle = P.ink; ctx.fillStyle = fill;
   if (thumb > 0.05) { ctx.save(); ctx.translate(x, y); ctx.scale(1, thumb); ctx.beginPath(); ctx.ellipse(0, -26, 11, 22, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
   ctx.beginPath(); ctx.arc(x, y, 21, 0, 7); ctx.fill(); ctx.stroke();
+}
+// Pan Doktor: okrągła głowa, biały fartuch i stetoskop; twarz, ręce i nastroje te same co u Pana Ząbka
+const SKIN = '#F5CBA7', HAIR = '#5A4034';
+function doctorBody(ctx) {
+  ctx.strokeStyle = P.ink; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (const x of [-52, 14]) { ctx.fillStyle = P.ink; rr(ctx, x, 140, 38, 42, 14); ctx.fill(); } // nogi
+  const coat = () => { ctx.beginPath(); ctx.moveTo(-62, 52); ctx.quadraticCurveTo(-88, 66, -96, 154); ctx.lineTo(96, 154); ctx.quadraticCurveTo(88, 66, 62, 52); ctx.closePath(); };
+  coat(); // fartuch
+  ctx.fillStyle = P.tooth; ctx.fill(); ctx.save(); hatch(ctx, -110, 50, -52, 160, 12); ctx.restore(); coat(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-34, 62); ctx.lineTo(0, 108); ctx.lineTo(34, 62); ctx.closePath(); ctx.fillStyle = P.green; ctx.fill(); ctx.stroke(); // koszulka pod fartuchem
+  ctx.beginPath(); ctx.moveTo(0, 108); ctx.lineTo(0, 154); ctx.lineWidth = 5; ctx.stroke();
+  ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, -30, 100, 0, 7); ctx.fillStyle = SKIN; ctx.fill(); ctx.stroke(); // głowa
+  ctx.beginPath(); ctx.moveTo(-99, -40); ctx.bezierCurveTo(-112, -168, 112, -168, 99, -40); ctx.bezierCurveTo(78, -88, 52, -100, 34, -100); ctx.bezierCurveTo(6, -82, -60, -90, -99, -40); ctx.closePath(); ctx.fillStyle = HAIR; ctx.fill(); ctx.stroke(); // włosy
+}
+function stethoscope(ctx) { // rysowany na fartuchu, po twarzy
+  const tube = () => { ctx.beginPath(); ctx.moveTo(-50, 60); ctx.bezierCurveTo(-56, 108, -44, 128, -30, 128); ctx.bezierCurveTo(-16, 128, -10, 112, -12, 96);
+    ctx.moveTo(50, 60); ctx.bezierCurveTo(60, 90, 50, 112, 48, 120); };
+  ctx.lineCap = 'round'; ctx.strokeStyle = P.ink; ctx.lineWidth = 14; tube(); ctx.stroke(); ctx.strokeStyle = '#6F93B8'; ctx.lineWidth = 6; tube(); ctx.stroke();
+  ctx.lineWidth = 6; ctx.strokeStyle = P.ink; ctx.fillStyle = '#C9D2D8'; ctx.beginPath(); ctx.arc(48, 132, 18, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(48, 132, 6, 0, 7); ctx.fillStyle = P.ink; ctx.fill(); ctx.beginPath(); ctx.arc(-12, 93, 7, 0, 7); ctx.fill();
 }
 function mascot(ctx, t, sc, lt, mouthEnv) {
   const prev = scenes[scenes.indexOf(sc) - 1], m = prev ? mix(mood(prev.mood), mood(sc.mood), eOut(lt / 0.45)) : mood(sc.mood);
@@ -376,11 +408,14 @@ function mascot(ctx, t, sc, lt, mouthEnv) {
   ctx.lineJoin = 'round';
   // ręce (za ciałem)
   const waveY = m.wave * Math.sin(t * 9) * 22, waveX = m.wave * Math.cos(t * 9) * 8;
-  arm(ctx, -96, -2, m.L[0], m.L[1], -20); hand(ctx, m.L[0], m.L[1], 0);
+  const doc = MAS.postac === 'doktor', skin = doc ? SKIN : P.tooth, sx = doc ? 66 : 96, sy = doc ? 88 : -2; // ramiona
+  arm(ctx, -sx, sy, m.L[0], m.L[1], -20); hand(ctx, m.L[0], m.L[1], 0, skin);
   // ciało
-  ctx.lineWidth = 8; ctx.strokeStyle = P.ink; ctx.fillStyle = P.tooth; toothPath(ctx); ctx.fill(); ctx.stroke();
-  toothPath(ctx); hatch(ctx, -112, -140, -58, 160, 12);
-  ctx.fillStyle = 'rgba(255,255,255,0.0)';
+  if (doc) doctorBody(ctx);
+  else {
+    ctx.lineWidth = 8; ctx.strokeStyle = P.ink; ctx.fillStyle = P.tooth; toothPath(ctx); ctx.fill(); ctx.stroke();
+    toothPath(ctx); hatch(ctx, -112, -140, -58, 160, 12);
+  }
   // twarz
   const gaze = px < W / 2 ? 4 : -4, blink = (t % 3.7) < 0.13 ? 0.1 : 1;
   for (const ex of [-36, 36]) {
@@ -398,9 +433,18 @@ function mascot(ctx, t, sc, lt, mouthEnv) {
     ctx.save(); ctx.beginPath(); ctx.moveTo(-hw, cornerY); ctx.quadraticCurveTo(0, upC, hw, cornerY); ctx.quadraticCurveTo(0, lowC, -hw, cornerY); ctx.closePath(); ctx.clip();
     ctx.fillStyle = P.blush; ctx.beginPath(); ctx.ellipse(0, cornerY + 26 + open * 16, 18, 11 + open * 6, 0, 0, 7); ctx.fill(); ctx.restore(); }
   else ctx.stroke();
+  if (doc) stethoscope(ctx);
+  if (MAS.czapka === 'mikolaj') santaHat(ctx, t);
   // prawa ręka przed ciałem (macha / kciuk)
-  const rx = m.R[0] + waveX, ry = m.R[1] + waveY; arm(ctx, 96, -2, rx, ry, 20); hand(ctx, rx, ry, m.thumb);
+  const rx = m.R[0] + waveX, ry = m.R[1] + waveY; arm(ctx, sx, sy, rx, ry, 20); hand(ctx, rx, ry, m.thumb, skin);
   ctx.restore();
+}
+function santaHat(ctx, t) {
+  const flap = Math.sin(t * 2.4) * 8;
+  ctx.lineWidth = 8; ctx.strokeStyle = P.ink; ctx.lineJoin = 'round'; ctx.fillStyle = P.red;
+  ctx.beginPath(); ctx.moveTo(-86, -106); ctx.quadraticCurveTo(-30, -205, 60, -190); ctx.quadraticCurveTo(130, -176, 138, -108 + flap); ctx.quadraticCurveTo(96, -138, 84, -102); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = P.tooth; rr(ctx, -100, -122, 198, 36, 18); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(140, -98 + flap, 22, 0, 7); ctx.fill(); ctx.stroke();
 }
 function envAt(sc, t) { // głośność nagrania w danej chwili (0..1) -> otwarcie ust
   if (!sc.env) return 0; const x = (t - sc.start - sc.vAt) * FPS; if (x < 0 || x >= sc.env.length - 1) return 0;
@@ -414,6 +458,7 @@ function frame(t) {
   const sc = scenes[i], lt = t - sc.start;
   ctx.save(); ctx.clearRect(0, 0, W, H); ctx.drawImage(BG, 0, 0);
   if (sc.video) drawVideo(ctx, sc, lt);
+  if (sc.anim) drawAnim(ctx, sc, t);
   drawScene(ctx, sc, lt);
   if (sc.video) drawCorner(ctx, sc, lt);
   mascot(ctx, t, sc, lt, envAt(sc, t));
@@ -468,6 +513,8 @@ function makeAudio() {
   for (const sc of scenes) for (const p of sc.pops) add(sc.start + p, 0.18, (t, pp) => Math.sin(2 * Math.PI * (500 + 700 * pp) * t) * Math.exp(-t * 22), 0.18);
   for (const sc of scenes) for (const p of sc.ticks) add(sc.start + p, 0.05, (t) => (Math.random() * 2 - 1) * Math.exp(-t * 120), 0.12);
   for (const sc of scenes) for (const p of sc.thumps) add(sc.start + p, 0.22, (t) => (Math.sin(2 * Math.PI * (110 - 50 * t * 4) * t) + (Math.random() * 2 - 1) * 0.25) * Math.exp(-t * 18), 0.45); // stempel
+  for (const s of scenes) if (s.anim) for (let p = 0.1; p < s.dur; p += 60 / 108) // dzwonki sań w takt muzyki
+    add(s.start + p, 0.14, t => (Math.sin(2 * Math.PI * 2637 * t) + Math.sin(2 * Math.PI * 3520 * t) * 0.6 + (Math.random() - 0.5)) * Math.exp(-t * 34), 0.035);
   mixVideo(L, R); // przed lektorem, więc dźwięk filmu też cichnie pod głosem
   mixVoice(L, R);
   const fi = SR * 1.0, fo = SR * 1.5; for (let i = 0; i < n; i++) { const g = Math.min(1, i / fi) * Math.min(1, (n - i) / fo); L[i] *= g; R[i] *= g; }
